@@ -60,7 +60,9 @@ talking-exhibits/
 │   ├── preprocess.py  # 2. normalization, sentence splitting, chunking
 │   └── retrieval.py   # 3. BM25 (own implementation) and multilingual-e5 retrieval
 ├── scripts/
-│   └── run_baselines.py  # baselines B0, B1 (BM25 + threshold), B1b (e5 + threshold)
+│   ├── run_baselines.py      # B0, B1 and B1b baselines
+│   ├── run_llm_baseline.py   # B2 prompted LLM baseline
+│   └── evaluate_all.py       # comparative system evaluation
 ├── tests/             # pytest tests (+ fictional fixtures in tests/fixtures/)
 ├── results/           # saved metrics and figures
 ├── docs/AI_LOG.md     # every use of AI tools
@@ -97,6 +99,70 @@ Output: a table in the terminal, `results/val_baselines.json` and
 
 The first run downloads the pretrained model `intfloat/multilingual-e5-base` (about 1 GB);
 add `--no-e5` to skip it. Passage embeddings are cached in `data/processed/`.
+
+### B2 – Prompted LLM baseline
+
+B2 uses the pretrained Qwen2.5 1.5B language model through
+a local Ollama server to determine whether a question can
+be answered from the supplied exhibit passages.
+
+Start the Ollama server:
+
+```bash
+ollama serve
+```
+
+In a separate terminal, download the model if necessary:
+
+```bash
+ollama pull qwen2.5:1.5b
+```
+
+Run the validation experiment and evaluation:
+
+```bash
+uv run python scripts/run_llm_baseline.py
+uv run python scripts/evaluate_all.py
+```
+
+The experiment requires the exhibit texts and the current
+`data/processed/val.csv` file.
+
+Experiment configuration:
+
+| Parameter | Value |
+| --- | --- |
+| Model | qwen2.5:1.5b |
+| Model ID | 65ec06548149 |
+| Ollama version | 0.40.16 |
+| Retrieval | BM25 |
+| Top-k passages | 3 |
+| Chunk size | 120 words |
+| Chunk overlap | 30 words |
+| Temperature | 0 |
+| Random seed | 3004 |
+
+B2 retrieves passages from the corresponding exhibit and
+language. The model returns an exact textual span or
+`NOT_IN_TEXT`, which is mapped to an answer or refuse decision.
+
+Inference failures are not counted as valid refusals.
+
+Output files:
+
+- `results/val_predictions_b2.csv`
+- `results/metrics_val.json`
+- `results/metrics_val.md`
+
+B2 produces binary decisions without continuous confidence
+scores. Therefore, AUROC and risk–coverage results are not
+available for this baseline.
+
+The current experiment evaluates validation data only.
+The held-out test set remains untouched.
+
+After updating the dataset split, regenerate all baseline
+predictions before running the evaluation script.
 
 **Smoke test without the real dataset** (fictional exhibits in `tests/fixtures/`):
 
