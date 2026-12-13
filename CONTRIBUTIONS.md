@@ -38,3 +38,4 @@ Each member commits their own work from their own GitHub account. Update this fi
 | 12.11.2026 | Mirza Čakal | Aligned TEAM_PLAN.md and HANDOFF.md with the course requirements; per-member task guides in docs/team/ |
 | 15.11.2026 | Mirza Čakal | Data loading and validation, preprocessing and sentence-based chunking, own BM25 and multilingual-e5 retrieval, baseline script B0/B1/B1b, 37 tests, README run instructions, uv.lock; reviewed and merged PR #1 |
 | 22.11.2026 | Mirza Čakal | Approved the annotation guidelines; reviewed Kerim's questions q0001–q0100; ran baselines B0/B1/B1b on the validation split (results/); my half of the Literature Review in 02 Paper |
+| 11.12.2026 | Tarik Hadrović | SQuAD 2.0 training pairs for the classifier (T1): prepare_squad.py, 44,000 pairs, 8 tests |
