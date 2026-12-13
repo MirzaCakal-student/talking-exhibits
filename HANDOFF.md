@@ -289,11 +289,14 @@ Za pretragu koristiti Google Scholar, ACL Anthology, Semantic Scholar. Tražiti 
 | 25.10.2026 | Koji izlošci (IBU kampus vs muzej)? → **16.11.2026: 12 izložaka o IBU-u, 4 po članu, izvori samo s novog sajta `www.ibu.edu.ba`; lista, podjela i pravila pisanja u [`data/exhibits/README.md`](data/exhibits/README.md)** | ✅ |
 | 25.10.2026 | Dozvola IBU-a za objavu tekstova izložaka | ❓ pitati |
 | 25.10.2026 | Uključujemo li kolege van tima za pitanja? Ako da → odobrenje profesorice prije prikupljanja | ❓ |
-| 25.10.2026 | LLM za B2: lokalno (Ollama) ili API? | ❓ |
+| 25.10.2026 | LLM za B2: lokalno (Ollama) ili API? → 13.12.2026: odabran lokalni Qwen2.5 1.5B preko Ollame, temperatura 0, seed 3004, BM25 top-3. | ✅ |
 | 12.11.2026 | Dodana kolona `source` u šemu pitanja; `uv.lock` i `pytest` obavezni; finalni paper ≥10 citata; per-member upute u `docs/team/` | ✅ |
 | 15.11.2026 | BM25 pišemo sami (bez `rank-bm25`): izložak ima samo nekoliko pasusa, pa je IDF po izlošku nepouzdan; IDF se računa preko svih pasusa istog jezika, a skorovi su uporedivi između izložaka (jedan prag). Format izloška: jedan JSON po jeziku, `<id>_<lang>.json` | ✅ |
 | 12.11.2026 | Datum prezentacija: sedmica 14 (04.01.) ili ispitna sedmica 16? | ❓ pitati profesoricu |
 | | Feedback s M3 check-ina | ⏳ |
+| 13.12.2026 | K1: B2 pokrenut na svih 25 validation pitanja (12 BS, 13 EN). Refuse precision 0.571, recall 0.857, F1 0.686, false refusal rate 0.818, macro-F1 0.476. Svih 211 testova prolazi. Test set nije korišten. | ✅ |
+| 13.12.2026 | B2 nema kontinuirane confidence scores, pa se AUROC i risk–coverage ne računaju za ovaj baseline. | ✅ |
+| 13.12.2026 | B2 ponoviti nakon novog splita 16.12.2026. Sve baseline predikcije moraju koristiti isti validation skup. | ⏳ |
 
 ## 14. Alati i skillovi koje imamo (Claude + ostalo)
 

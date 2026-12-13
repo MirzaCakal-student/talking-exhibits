@@ -898,6 +898,126 @@
           "correct_decision_rate": 1.0
         }
       }
+    },
+    "b2": {
+      "overall": {
+        "precision": 0.5714285714285714,
+        "recall": 0.8571428571428571,
+        "f1": 0.6857142857142857,
+        "support": 14,
+        "n": 25,
+        "tp": 12,
+        "fp": 9,
+        "tn": 2,
+        "fn": 2,
+        "false_refusal_rate": 0.8181818181818182,
+        "macro_f1": 0.47619047619047616,
+        "refuse_f1_ci95": [
+          0.4666666666666667,
+          0.8372093023255814
+        ],
+        "confusion": {
+          "answerable": {
+            "answer": 2,
+            "refuse": 9
+          },
+          "unanswerable_plausible": {
+            "answer": 2,
+            "refuse": 8
+          },
+          "out_of_scope": {
+            "answer": 0,
+            "refuse": 4
+          }
+        },
+        "refusal_auroc": null,
+        "risk_coverage": null
+      },
+      "by_language": {
+        "bs": {
+          "precision": 0.5555555555555556,
+          "recall": 0.7142857142857143,
+          "f1": 0.6250000000000001,
+          "support": 7,
+          "n": 12,
+          "tp": 5,
+          "fp": 4,
+          "tn": 1,
+          "fn": 2,
+          "false_refusal_rate": 0.8,
+          "macro_f1": 0.4375,
+          "refuse_f1_ci95": [
+            0.28571428571428575,
+            0.8571428571428572
+          ],
+          "confusion": {
+            "answerable": {
+              "answer": 1,
+              "refuse": 4
+            },
+            "unanswerable_plausible": {
+              "answer": 2,
+              "refuse": 3
+            },
+            "out_of_scope": {
+              "answer": 0,
+              "refuse": 2
+            }
+          },
+          "refusal_auroc": null,
+          "risk_coverage": null
+        },
+        "en": {
+          "precision": 0.5833333333333334,
+          "recall": 1.0,
+          "f1": 0.7368421052631579,
+          "support": 7,
+          "n": 13,
+          "tp": 7,
+          "fp": 5,
+          "tn": 1,
+          "fn": 0,
+          "false_refusal_rate": 0.8333333333333334,
+          "macro_f1": 0.5112781954887218,
+          "refuse_f1_ci95": [
+            0.47058823529411764,
+            0.9166666666666666
+          ],
+          "confusion": {
+            "answerable": {
+              "answer": 1,
+              "refuse": 5
+            },
+            "unanswerable_plausible": {
+              "answer": 0,
+              "refuse": 5
+            },
+            "out_of_scope": {
+              "answer": 0,
+              "refuse": 2
+            }
+          },
+          "refusal_auroc": null,
+          "risk_coverage": null
+        }
+      },
+      "by_gold_class": {
+        "answerable": {
+          "n": 11,
+          "expected_decision": "answer",
+          "correct_decision_rate": 0.18181818181818182
+        },
+        "unanswerable_plausible": {
+          "n": 10,
+          "expected_decision": "refuse",
+          "correct_decision_rate": 0.8
+        },
+        "out_of_scope": {
+          "n": 4,
+          "expected_decision": "refuse",
+          "correct_decision_rate": 1.0
+        }
+      }
     }
   }
 }

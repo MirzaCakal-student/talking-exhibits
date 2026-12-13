@@ -153,6 +153,33 @@ Svako objašnjava svoj dio; Feedback se poslije upisuje u `HANDOFF.md` §13.
 
 ## Dnevnik sesija (handoff)
 
+### 2026-12-13 — K1: B2 prompted LLM baseline
+
+- **Urađeno:** Pripremljena skripta `scripts/run_llm_baseline.py`
+  za automatsko pokretanje B2 baselinea na validation skupu.
+  Korišten postojeći B2 prompt, Qwen2.5 1.5B i lokalna Ollama.
+  Retrieval koristi BM25 top-3, chunk size 120, overlap 30,
+  temperaturu 0 i seed 3004.
+- **Eksperiment:** Obrađeno svih 25 validation pitanja,
+  od kojih je 12 na bosanskom i 13 na engleskom jeziku.
+  Generisan `results/val_predictions_b2.csv` i ažurirani
+  `results/metrics_val.json` i `results/metrics_val.md`.
+- **Rezultati:** Refuse precision 0.571, recall 0.857,
+  F1 0.686, false refusal rate 0.818 i macro-F1 0.476.
+  Refuse-F1 za BS iznosi 0.625, a za EN 0.737.
+- **Poređenje:** B2 ostvaruje slabiji refuse-F1 od BM25
+  (0.903) i multilingual-e5 (0.889) na trenutnom
+  validation skupu.
+- **Ograničenja:** B2 odbija 9 od 11 odgovorivih pitanja.
+  Uzorak je mali i rezultati nisu dovoljni za generalne
+  zaključke. B2 nema kontinuirani confidence score.
+- **Provjera:** Svih 211 postojećih automatizovanih
+  testova prolazi. `git diff --check` prolazi.
+  Test set nije korišten.
+- **Sljedeće:** Ponoviti B2 na novom validation splitu
+  16.12.2026, pripremiti K2 evaluaciju i učestvovati
+  u nezavisnom ljudskom označavanju za Cohen's kappa.
+
 Najnoviji unos na vrhu. Piše Claude na kraju sesije (`TEAM_PLAN.md` §1.5).
 
 ### 2026-11-22 — PR #8 i završna priprema podataka za M3
