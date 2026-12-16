@@ -159,6 +159,14 @@ Piši svojim riječima: šta rad radi, šta nalazi, kako se odnosi na nas. Claud
 
 Najnoviji unos na vrhu. Piše Claude na kraju sesije (`TEAM_PLAN.md` §1.5).
 
+### 2026-12-16 — ispravke poslije Tarikovog pregleda (PR #19)
+- **Urađeno:** zamijenjena out_of_scope pitanja q0224, q0248, q0249 (doslovno ista kao q0175, q0172, q0150) te q0250 i q0298 (gotovo ista kao q0174 i q0198), da isto pitanje ne bude i u trainu i u testu. `ibu_fenms`: imenovano svih šest odsjeka (šesti je građevinarstvo). `ibu_accreditation`: tekst sada kaže da stranica poimenično navodi dvije agencije. `answer_start` ponovo izračunat skriptom.
+- **Provjera izvora (www.ibu.edu.ba, 16.12.2026):** stranica fakulteta ima šest linkova na odsjeke; stranica o akreditaciji kaže "three accreditations", a imenuje samo Agenciju (BiH) i BAC, treću ne navodi.
+- **BS pitanja bez kvačica su namjerna** (`HANDOFF.md`: ~20% BS pitanja; `docs/annotation_guidelines.md` §5.6).
+- **Stvarni rezultati:** 227 testova prolazi; validator javlja samo 100× prazan `checked_by`; tačnih duplikata pitanja nema. Novih eksperimenata nema.
+- **Sljedeće:** merge PR #19; Tarik popunjava `checked_by` i pravi split 6/2/4; zatim trening M i M-zs na Colabu.
+- **Blokade:** čeka se Tarikov split; trening treba GPU.
+
 ### 2026-12-15 — glavna metoda (kod), 4 izloška i 100 pitanja
 - **Urađeno:**
   - **M1 (kod):** `src/talking_exhibits/answerability.py` (parovi iz naših pitanja, max preko top-k pasusa, izbor praga), `scripts/train_classifier.py` (XLM-R cross-encoder, PyTorch petlja, seed 3004, `--no-own` za M-zs), `scripts/run_classifier.py` (val predikcije u formatu baseline-a; test samo s `--final-test --threshold`), `notebooks/train_colab.ipynb`, `tests/test_answerability.py` (8 testova).
