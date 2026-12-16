@@ -14,6 +14,9 @@ Bootstrap: 1000 question-level paired (gold/pred) draws, seed 3004.
 | b1b_e5 | all | 25 | 0.923 | 0.857 | 0.889 | [0.727, 1.000] | 0.091 | 0.879 |
 | b1b_e5 | bs | 12 | 1.000 | 0.714 | 0.833 | [0.500, 1.000] | 0.000 | 0.833 |
 | b1b_e5 | en | 13 | 0.875 | 1.000 | 0.933 | [0.769, 1.000] | 0.167 | 0.921 |
+| b2 | all | 25 | 0.571 | 0.857 | 0.686 | [0.467, 0.837] | 0.818 | 0.476 |
+| b2 | bs | 12 | 0.556 | 0.714 | 0.625 | [0.286, 0.857] | 0.800 | 0.438 |
+| b2 | en | 13 | 0.583 | 1.000 | 0.737 | [0.471, 0.917] | 0.833 | 0.511 |
 
 ## Results by gold class
 
@@ -28,6 +31,9 @@ Bootstrap: 1000 question-level paired (gold/pred) draws, seed 3004.
 | b1b_e5 | answerable | 11 | 0.909 |
 | b1b_e5 | unanswerable_plausible | 10 | 0.800 |
 | b1b_e5 | out_of_scope | 4 | 1.000 |
+| b2 | answerable | 11 | 0.182 |
+| b2 | unanswerable_plausible | 10 | 0.800 |
+| b2 | out_of_scope | 4 | 1.000 |
 
 ## Three-class gold × binary prediction confusion
 
@@ -55,6 +61,14 @@ Bootstrap: 1000 question-level paired (gold/pred) draws, seed 3004.
 | unanswerable_plausible | 2 | 8 |
 | out_of_scope | 0 | 4 |
 
+### b2
+
+| Gold class | Answer | Refuse |
+| --- | ---: | ---: |
+| answerable | 2 | 9 |
+| unanswerable_plausible | 2 | 8 |
+| out_of_scope | 0 | 4 |
+
 Confidence intervals are descriptive; question-level bootstrap does not account for exhibit clustering.
 
 ## Score-based evaluation
@@ -74,3 +88,6 @@ Only subsets with complete scores of known direction have curve points in `metri
 | b1b_e5 | all | 0.883 | 26 |
 | b1b_e5 | bs | 0.829 | 13 |
 | b1b_e5 | en | 0.929 | 14 |
+| b2 | all | N/A | N/A |
+| b2 | bs | N/A | N/A |
+| b2 | en | N/A | N/A |
