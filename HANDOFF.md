@@ -297,6 +297,7 @@ Za pretragu koristiti Google Scholar, ACL Anthology, Semantic Scholar. Tražiti 
 | 13.12.2026 | K1: B2 pokrenut na svih 25 validation pitanja (12 BS, 13 EN). Refuse precision 0.571, recall 0.857, F1 0.686, false refusal rate 0.818, macro-F1 0.476. Svih 211 testova prolazi. Test set nije korišten. | ✅ |
 | 13.12.2026 | B2 nema kontinuirane confidence scores, pa se AUROC i risk–coverage ne računaju za ovaj baseline. | ✅ |
 | 13.12.2026 | B2 ponoviti nakon novog splita 16.12.2026. Sve baseline predikcije moraju koristiti isti validation skup. | ⏳ |
+| 23.12.2026 | Konačni split na 12 izložaka (zamjenjuje plan B 3/1/4): `uv run python scripts/build_dataset.py`, default 6/2/4, seed 3004, bez ručnog pomjeranja. Train (150): about_programs, academic_calendar, erasmus, fenms, kk_igman_burch, visitor_faq. Val (50): fess, student_life. Test (100): accreditation, feh, podcast_media, projects. Validator OK (300 pitanja), sve tri klase u svakom splitu. Nijedan test izložak nije bio u train ili val u planu B, pa test ostaje neviđen. Val je novi, pa se pragovi i svi val rezultati (B0, B1, B1b, B2, M) moraju ponovo izračunati. Mirzina pitanja q0201–q0300 pregledao Tarik (`checked_by=tarik`). | ✅ |
 
 ## 14. Alati i skillovi koje imamo (Claude + ostalo)
 

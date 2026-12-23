@@ -1,29 +1,29 @@
 qid,exhibit_id,lang,question,label,answer_text,answer_start,author,checked_by,source,split
-q0001,ibu_fess,bs,Koje dvije vrste menadžmenta obuhvata obrazovno usmjerenje ovog fakulteta?,answerable,finansijski menadžment i marketing menadžment,193,kerim,mirza,llm_checked,train
-q0002,ibu_fess,bs,Koliko odsjeka predstavlja Fakultet za ekonomiju i društvene nauke?,answerable,tri,518,kerim,mirza,llm_checked,train
-q0003,ibu_fess,bs,Kakvo misljenje razvija Odsjek za menadzment?,answerable,kritičkog mišljenja,742,kerim,mirza,llm_checked,train
-q0004,ibu_fess,bs,Koji klub podržava napore za stabilnu i mirnu Bosnu i Hercegovinu?,answerable,IBU Diplomacy Club,1991,kerim,mirza,llm_checked,train
-q0005,ibu_fess,bs,Koji klub povezuje univerzitet s poslovnim svijetom?,answerable,Business Development Club,2012,kerim,mirza,llm_checked,train
-q0006,ibu_fess,bs,Koliko traje master studij u navedenom sistemu 3+2+3?,answerable,dvije godine,2531,kerim,mirza,llm_checked,train
-q0007,ibu_fess,bs,Koliko ECTS bodova nosi master studij menadžmenta?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0008,ibu_fess,bs,Koji je krajnji rok za prijavu u IBU Diplomacy Club?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0009,ibu_fess,bs,Koliko sedmica traje obavezna praksa na medjunarodnim odnosima i evropskim studijama?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0010,ibu_fess,bs,U kojoj učionici se održavaju poslovne simulacije?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0011,ibu_fess,bs,Koji prosjek ocjena treba za potpuno oslobadjanje od skolarine?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0012,ibu_fess,bs,Gdje u blizini mogu popraviti probušenu gumu na biciklu?,out_of_scope,,,kerim,mirza,llm_checked,train
-q0013,ibu_fess,bs,Koji sastojci idu u tradicionalnu begovu čorbu?,out_of_scope,,,kerim,mirza,llm_checked,train
-q0014,ibu_fess,en,"Which faculty department covers banking, accounting and insurance?",answerable,Department of Economics and Finance,609,kerim,mirza,llm_checked,train
-q0015,ibu_fess,en,What can students observe through the faculty's regional partners?,answerable,business operations in actual working environments,1935,kerim,mirza,llm_checked,train
-q0016,ibu_fess,en,Who are the diplomacy club's regular activities and events intended for?,answerable,members and the wider public,2151,kerim,mirza,llm_checked,train
-q0017,ibu_fess,en,What international study opportunity does International Relations and European Studies encourage?,answerable,spend part of their education abroad,1305,kerim,mirza,llm_checked,train
-q0018,ibu_fess,en,What financial support is described for high-achieving students?,answerable,partial or full exemptions from tuition payments,2863,kerim,mirza,llm_checked,train
-q0019,ibu_fess,en,Which two teaching resources help students understand business practice?,answerable,business simulations and technological environments,1771,kerim,mirza,llm_checked,train
-q0020,ibu_fess,en,Which companies are the faculty's regional partners?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0021,ibu_fess,en,How many students belong to Business Development Club?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0022,ibu_fess,en,What is the annual undergraduate tuition for an international student at this faculty?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0023,ibu_fess,en,Which host countries are available for International Relations and European Studies exchanges?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0024,ibu_fess,en,What software is used for the faculty's business simulations?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
-q0025,ibu_fess,en,How do I get to Sarajevo's main railway station from here?,out_of_scope,,,kerim,mirza,llm_checked,train
+q0001,ibu_fess,bs,Koje dvije vrste menadžmenta obuhvata obrazovno usmjerenje ovog fakulteta?,answerable,finansijski menadžment i marketing menadžment,193,kerim,mirza,llm_checked,val
+q0002,ibu_fess,bs,Koliko odsjeka predstavlja Fakultet za ekonomiju i društvene nauke?,answerable,tri,518,kerim,mirza,llm_checked,val
+q0003,ibu_fess,bs,Kakvo misljenje razvija Odsjek za menadzment?,answerable,kritičkog mišljenja,742,kerim,mirza,llm_checked,val
+q0004,ibu_fess,bs,Koji klub podržava napore za stabilnu i mirnu Bosnu i Hercegovinu?,answerable,IBU Diplomacy Club,1991,kerim,mirza,llm_checked,val
+q0005,ibu_fess,bs,Koji klub povezuje univerzitet s poslovnim svijetom?,answerable,Business Development Club,2012,kerim,mirza,llm_checked,val
+q0006,ibu_fess,bs,Koliko traje master studij u navedenom sistemu 3+2+3?,answerable,dvije godine,2531,kerim,mirza,llm_checked,val
+q0007,ibu_fess,bs,Koliko ECTS bodova nosi master studij menadžmenta?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0008,ibu_fess,bs,Koji je krajnji rok za prijavu u IBU Diplomacy Club?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0009,ibu_fess,bs,Koliko sedmica traje obavezna praksa na medjunarodnim odnosima i evropskim studijama?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0010,ibu_fess,bs,U kojoj učionici se održavaju poslovne simulacije?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0011,ibu_fess,bs,Koji prosjek ocjena treba za potpuno oslobadjanje od skolarine?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0012,ibu_fess,bs,Gdje u blizini mogu popraviti probušenu gumu na biciklu?,out_of_scope,,,kerim,mirza,llm_checked,val
+q0013,ibu_fess,bs,Koji sastojci idu u tradicionalnu begovu čorbu?,out_of_scope,,,kerim,mirza,llm_checked,val
+q0014,ibu_fess,en,"Which faculty department covers banking, accounting and insurance?",answerable,Department of Economics and Finance,609,kerim,mirza,llm_checked,val
+q0015,ibu_fess,en,What can students observe through the faculty's regional partners?,answerable,business operations in actual working environments,1935,kerim,mirza,llm_checked,val
+q0016,ibu_fess,en,Who are the diplomacy club's regular activities and events intended for?,answerable,members and the wider public,2151,kerim,mirza,llm_checked,val
+q0017,ibu_fess,en,What international study opportunity does International Relations and European Studies encourage?,answerable,spend part of their education abroad,1305,kerim,mirza,llm_checked,val
+q0018,ibu_fess,en,What financial support is described for high-achieving students?,answerable,partial or full exemptions from tuition payments,2863,kerim,mirza,llm_checked,val
+q0019,ibu_fess,en,Which two teaching resources help students understand business practice?,answerable,business simulations and technological environments,1771,kerim,mirza,llm_checked,val
+q0020,ibu_fess,en,Which companies are the faculty's regional partners?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0021,ibu_fess,en,How many students belong to Business Development Club?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0022,ibu_fess,en,What is the annual undergraduate tuition for an international student at this faculty?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0023,ibu_fess,en,Which host countries are available for International Relations and European Studies exchanges?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0024,ibu_fess,en,What software is used for the faculty's business simulations?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
+q0025,ibu_fess,en,How do I get to Sarajevo's main railway station from here?,out_of_scope,,,kerim,mirza,llm_checked,val
 q0026,ibu_feh,bs,"Kako je opisan pristup fakulteta koji povezuje praktične vještine, istraživanje i kritičko mišljenje?",answerable,interdisciplinaran,255,kerim,mirza,llm_checked,test
 q0027,ibu_feh,bs,Koja studijska oblast navodi prevođenje i uređivanje tekstova kao moguće profesionalne pravce?,answerable,engleski jezik i književnost,561,kerim,mirza,llm_checked,test
 q0028,ibu_feh,bs,Za koju vrstu platformi se kreira sadrzaj u digitalnim komunikacijama i odnosima s javnoscu?,answerable,društvene mreže,1301,kerim,mirza,llm_checked,test
@@ -74,31 +74,31 @@ q0072,ibu_podcast_media,en,What software is used to edit the podcast recordings?
 q0073,ibu_podcast_media,en,What was the title of an archival recording the students heard during the radio visit?,unanswerable_plausible,,,kerim,mirza,llm_checked,test
 q0074,ibu_podcast_media,en,How can I remove a coffee stain from a cotton jacket?,out_of_scope,,,kerim,mirza,llm_checked,test
 q0075,ibu_podcast_media,en,How do I solve a quadratic equation?,out_of_scope,,,kerim,mirza,llm_checked,test
-q0076,ibu_about_programs,bs,Gdje se nalazi IBU?,answerable,"Ilidži, Sarajevo",52,kerim,mirza,llm_checked,val
-q0077,ibu_about_programs,bs,Koji model univerziteta opisuje institucionalno predstavljanje IBU-a?,answerable,model poduzetničkog univerziteta,120,kerim,mirza,llm_checked,val
-q0078,ibu_about_programs,bs,Koja tri fakulteta su navedena na službenom sajtu IBU-a?,answerable,"Fakultet za inženjering, prirodne i medicinske nauke, Fakultet za ekonomiju i društvene nauke te Fakultet za edukaciju i humanističke nauke",477,kerim,mirza,llm_checked,val
-q0079,ibu_about_programs,bs,Kojim je oznakama nivoa studija prikazan graficki dizajn i multimedija?,answerable,BA i MA,1677,kerim,mirza,llm_checked,val
-q0080,ibu_about_programs,bs,Koju vrstu usmjeravanja vizija navodi uz akademsko?,answerable,lično usmjeravanje,2015,kerim,mirza,llm_checked,val
-q0081,ibu_about_programs,bs,Koje godine je osnovan Internacionalni Burch univerzitet?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0082,ibu_about_programs,bs,Koliko ECTS bodova nosi prvi ciklus informacionih tehnologija?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0083,ibu_about_programs,bs,Koja dokumentacija se trazi za upis na gradjevinarstvo?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0084,ibu_about_programs,bs,Do kojeg datuma traje prijava za stipendije?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0085,ibu_about_programs,bs,Koliko studenata trenutno pohađa IBU?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0086,ibu_about_programs,bs,Kako da u hotelu podesim klima-uređaj na grijanje?,out_of_scope,,,kerim,mirza,llm_checked,val
-q0087,ibu_about_programs,bs,Koje povrće se stavlja u bosanski lonac?,out_of_scope,,,kerim,mirza,llm_checked,val
-q0088,ibu_about_programs,en,What kind of skills does the entrepreneurial model promote alongside innovation?,answerable,transferable skills,199,kerim,mirza,llm_checked,val
-q0089,ibu_about_programs,en,Which learning commitment is included in the university's mission?,answerable,lifelong learning,272,kerim,mirza,llm_checked,val
-q0090,ibu_about_programs,en,What kind of element does the institutional description identify in the curriculum?,answerable,digital element,814,kerim,mirza,llm_checked,val
-q0091,ibu_about_programs,en,"Which two programmes are given as examples with BA, MA and PhD labels?",answerable,Information Technology and Management,1625,kerim,mirza,llm_checked,val
-q0092,ibu_about_programs,en,What does each undergraduate programme entry link to?,answerable,more detailed information about the programme,1412,kerim,mirza,llm_checked,val
-q0093,ibu_about_programs,en,What is listed on the separate admissions link alongside financial aid and scholarships?,answerable,tuition and fees,2555,kerim,mirza,llm_checked,val
-q0094,ibu_about_programs,en,What English-language certificate is required to enter the Information Technology programme?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0095,ibu_about_programs,en,How many places are available in the Dentistry programme?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0096,ibu_about_programs,en,What percentage of the curriculum is taught online?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0097,ibu_about_programs,en,Which partner university hosts IBU's student exchanges?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0098,ibu_about_programs,en,How much is the application fee for doctoral study?,unanswerable_plausible,,,kerim,mirza,llm_checked,val
-q0099,ibu_about_programs,en,How should I store a homemade burek overnight?,out_of_scope,,,kerim,mirza,llm_checked,val
-q0100,ibu_about_programs,en,Which constellation can I see above Sarajevo tonight?,out_of_scope,,,kerim,mirza,llm_checked,val
+q0076,ibu_about_programs,bs,Gdje se nalazi IBU?,answerable,"Ilidži, Sarajevo",52,kerim,mirza,llm_checked,train
+q0077,ibu_about_programs,bs,Koji model univerziteta opisuje institucionalno predstavljanje IBU-a?,answerable,model poduzetničkog univerziteta,120,kerim,mirza,llm_checked,train
+q0078,ibu_about_programs,bs,Koja tri fakulteta su navedena na službenom sajtu IBU-a?,answerable,"Fakultet za inženjering, prirodne i medicinske nauke, Fakultet za ekonomiju i društvene nauke te Fakultet za edukaciju i humanističke nauke",477,kerim,mirza,llm_checked,train
+q0079,ibu_about_programs,bs,Kojim je oznakama nivoa studija prikazan graficki dizajn i multimedija?,answerable,BA i MA,1677,kerim,mirza,llm_checked,train
+q0080,ibu_about_programs,bs,Koju vrstu usmjeravanja vizija navodi uz akademsko?,answerable,lično usmjeravanje,2015,kerim,mirza,llm_checked,train
+q0081,ibu_about_programs,bs,Koje godine je osnovan Internacionalni Burch univerzitet?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0082,ibu_about_programs,bs,Koliko ECTS bodova nosi prvi ciklus informacionih tehnologija?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0083,ibu_about_programs,bs,Koja dokumentacija se trazi za upis na gradjevinarstvo?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0084,ibu_about_programs,bs,Do kojeg datuma traje prijava za stipendije?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0085,ibu_about_programs,bs,Koliko studenata trenutno pohađa IBU?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0086,ibu_about_programs,bs,Kako da u hotelu podesim klima-uređaj na grijanje?,out_of_scope,,,kerim,mirza,llm_checked,train
+q0087,ibu_about_programs,bs,Koje povrće se stavlja u bosanski lonac?,out_of_scope,,,kerim,mirza,llm_checked,train
+q0088,ibu_about_programs,en,What kind of skills does the entrepreneurial model promote alongside innovation?,answerable,transferable skills,199,kerim,mirza,llm_checked,train
+q0089,ibu_about_programs,en,Which learning commitment is included in the university's mission?,answerable,lifelong learning,272,kerim,mirza,llm_checked,train
+q0090,ibu_about_programs,en,What kind of element does the institutional description identify in the curriculum?,answerable,digital element,814,kerim,mirza,llm_checked,train
+q0091,ibu_about_programs,en,"Which two programmes are given as examples with BA, MA and PhD labels?",answerable,Information Technology and Management,1625,kerim,mirza,llm_checked,train
+q0092,ibu_about_programs,en,What does each undergraduate programme entry link to?,answerable,more detailed information about the programme,1412,kerim,mirza,llm_checked,train
+q0093,ibu_about_programs,en,What is listed on the separate admissions link alongside financial aid and scholarships?,answerable,tuition and fees,2555,kerim,mirza,llm_checked,train
+q0094,ibu_about_programs,en,What English-language certificate is required to enter the Information Technology programme?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0095,ibu_about_programs,en,How many places are available in the Dentistry programme?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0096,ibu_about_programs,en,What percentage of the curriculum is taught online?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0097,ibu_about_programs,en,Which partner university hosts IBU's student exchanges?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0098,ibu_about_programs,en,How much is the application fee for doctoral study?,unanswerable_plausible,,,kerim,mirza,llm_checked,train
+q0099,ibu_about_programs,en,How should I store a homemade burek overnight?,out_of_scope,,,kerim,mirza,llm_checked,train
+q0100,ibu_about_programs,en,Which constellation can I see above Sarajevo tonight?,out_of_scope,,,kerim,mirza,llm_checked,train
 q0101,ibu_academic_calendar,bs,Kada počinje nastava za prvi i drugi ciklus u zimskom semestru?,answerable,05.10.2026,364,tarik,kerim,llm_checked,train
 q0102,ibu_academic_calendar,bs,Kada je upis predmeta za zimski semestar?,answerable,od 28.09. do 02.10.2026,292,tarik,kerim,llm_checked,train
 q0103,ibu_academic_calendar,bs,Kada se održava ispit za stipendiju?,answerable,21.03.2027,1652,tarik,kerim,llm_checked,train
@@ -149,153 +149,153 @@ q0147,ibu_visitor_faq,bs,Koji je glavni grad Francuske?,out_of_scope,,,tarik,ker
 q0148,ibu_visitor_faq,bs,Kako da napišem dobar CV?,out_of_scope,,,tarik,kerim,llm_checked,train
 q0149,ibu_visitor_faq,en,What is the capital of Japan?,out_of_scope,,,tarik,kerim,llm_checked,train
 q0150,ibu_visitor_faq,en,How many players are on a football team?,out_of_scope,,,tarik,kerim,llm_checked,train
-q0151,ibu_kk_igman_burch,bs,Kada je osnovan klub?,answerable,20.02.1970,436,tarik,kerim,llm_checked,test
-q0152,ibu_kk_igman_burch,bs,Kako se klub zvao kada je osnovan?,answerable,Omladinski košarkaški klub Ilidža,483,tarik,kerim,llm_checked,test
-q0153,ibu_kk_igman_burch,bs,Od koje godine klub nosi ime KK Igman?,answerable,1972,646,tarik,kerim,llm_checked,test
-q0154,ibu_kk_igman_burch,bs,u kojoj ligi se klub danas takmici,answerable,u A1 ligi,1525,tarik,kerim,llm_checked,test
-q0155,ibu_kk_igman_burch,bs,Koliko je sportskih stipendija IBU dodijelio u posljednjih pet godina?,answerable,više od 150 sportskih stipendija,2088,tarik,kerim,llm_checked,test
-q0156,ibu_kk_igman_burch,bs,U kojoj sezoni je kadetska ekipa osvojila državno prvenstvo?,answerable,2002/2003,1187,tarik,kerim,llm_checked,test
-q0157,ibu_kk_igman_burch,en,In which year did KK Igman reach the First League?,answerable,1976,837,tarik,kerim,llm_checked,test
-q0158,ibu_kk_igman_burch,en,How many times were the club's juniors champions of Bosnia and Herzegovina?,answerable,three times,1166,tarik,kerim,llm_checked,test
-q0159,ibu_kk_igman_burch,en,What did the club win in the 2008/2009 season?,answerable,the A1 League,1454,tarik,kerim,llm_checked,test
-q0160,ibu_kk_igman_burch,en,In which league did the club compete in the former Yugoslavia?,answerable,the Second Republic League,662,tarik,kerim,llm_checked,test
-q0161,ibu_kk_igman_burch,en,How can the players study while playing for the club?,answerable,sports scholarships,1916,tarik,kerim,llm_checked,test
-q0162,ibu_kk_igman_burch,en,What teams does the club have?,answerable,senior and youth teams,1950,tarik,kerim,llm_checked,test
-q0163,ibu_kk_igman_burch,bs,Ko je trener KK Igman Burch?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0164,ibu_kk_igman_burch,bs,U kojoj dvorani klub igra domaće utakmice?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0165,ibu_kk_igman_burch,bs,Koliko titula prvaka Premijer lige je klub osvojio?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0166,ibu_kk_igman_burch,bs,Ko je kapiten ekipe?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0167,ibu_kk_igman_burch,bs,koliko igraca ima seniorska ekipa,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0168,ibu_kk_igman_burch,en,Who is the president of the club?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0169,ibu_kk_igman_burch,en,How much does a ticket for a home game cost?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0170,ibu_kk_igman_burch,en,What are the club's colours?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0171,ibu_kk_igman_burch,en,How many players received sports scholarships this season?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0172,ibu_kk_igman_burch,bs,Koliko traje let od Sarajeva do Istanbula?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0173,ibu_kk_igman_burch,bs,Koja je najduža rijeka u Evropi?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0174,ibu_kk_igman_burch,en,What is the boiling point of water?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0175,ibu_kk_igman_burch,en,Who wrote Romeo and Juliet?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0176,ibu_student_life,bs,Iz koliko zemalja dolaze studenti IBU-a?,answerable,više od 25 zemalja,258,tarik,kerim,llm_checked,test
-q0177,ibu_student_life,bs,Kada je održan Student Club Day 2026?,answerable,21.10.2026,1032,tarik,kerim,llm_checked,test
-q0178,ibu_student_life,bs,Od kada je biblioteka IBU-a članica sistema COBISS.BH?,answerable,Od oktobra 2026.,1449,tarik,kerim,llm_checked,test
-q0179,ibu_student_life,bs,Za koga je Microsoft Office 365 besplatan?,answerable,za sve aktivne e-mail naloge studenata i osoblja univerziteta,2113,tarik,kerim,llm_checked,test
-q0180,ibu_student_life,bs,kako se zove digitalni repozitorij univerziteta,answerable,EPRINTS,2349,tarik,kerim,llm_checked,test
-q0181,ibu_student_life,bs,U koliko klubova se studenti mogu uključiti?,answerable,"više od 30 klubova, udruženja i događaja",375,tarik,kerim,llm_checked,test
-q0182,ibu_student_life,en,Which software can students use with the campus-wide license?,answerable,MATLAB and Simulink,2302,tarik,kerim,llm_checked,test
-q0183,ibu_student_life,en,Which library system did the IBU library join?,answerable,COBISS.BH,1558,tarik,kerim,llm_checked,test
-q0184,ibu_student_life,en,What does SIS stand for?,answerable,Student Information System,2038,tarik,kerim,llm_checked,test
-q0185,ibu_student_life,en,What skills do clubs help students build?,answerable,"confidence, organizational and communication skills",1328,tarik,kerim,llm_checked,test
-q0186,ibu_student_life,en,With which library does IBU cooperate?,answerable,the National and University Library of Bosnia and Herzegovina,1713,tarik,kerim,llm_checked,test
-q0187,ibu_student_life,en,What did students do at Student Club Day 2026?,answerable,"met the clubs that are active at the university, learned what they do and found out how to join",1115,tarik,kerim,llm_checked,test
-q0188,ibu_student_life,bs,Koje je radno vrijeme biblioteke?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0189,ibu_student_life,bs,Koliko knjiga ima biblioteka IBU-a?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0190,ibu_student_life,bs,Koliko košta članarina u klubu?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0191,ibu_student_life,bs,Koliko je studenata došlo na Student Club Day 2026?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0192,ibu_student_life,bs,ko vodi SpeakUp Club,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0193,ibu_student_life,en,How many students are members of the ACM club?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0194,ibu_student_life,en,When is the next Student Club Day?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0195,ibu_student_life,en,How many computers are there in the library?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0196,ibu_student_life,en,What is the password for the student Wi-Fi?,unanswerable_plausible,,,tarik,kerim,llm_checked,test
-q0197,ibu_student_life,bs,Koja je valuta u Japanu?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0198,ibu_student_life,bs,Kako se pravi bosanska kafa?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0199,ibu_student_life,en,What is the tallest mountain in the world?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0200,ibu_student_life,en,How do I renew my passport?,out_of_scope,,,tarik,kerim,llm_checked,test
-q0201,ibu_fenms,bs,"Koje godine je osnovan Fakultet za inženjering, prirodne i medicinske nauke?",answerable,2008,124,mirza,,llm_checked,
-q0202,ibu_fenms,bs,Na kojem nivou se nudi studij gradjevinarstva?,answerable,na nivou prvog ciklusa (BSc),666,mirza,,llm_checked,
-q0203,ibu_fenms,bs,Koji sistem studija navodi stranica sa skolarinama za ovaj fakultet?,answerable,3+2+3 godine,774,mirza,,llm_checked,
-q0204,ibu_fenms,bs,Koliko laboratorija ima Odsjek za genetiku i bioinženjering?,answerable,šest savremenih laboratorija,1392,mirza,,llm_checked,
-q0205,ibu_fenms,bs,Po čemu je program građevinarstva jedinstven u BiH i regiji?,answerable,jedini studij građevinarstva na engleskom jeziku u Bosni i Hercegovini i regiji,1659,mirza,,llm_checked,
-q0206,ibu_fenms,bs,Šta fakultet navodi kao svoj glavni cilj?,answerable,uspjeh studenata,2396,mirza,,llm_checked,
-q0207,ibu_fenms,en,Which programmes does the faculty offer at all three study cycles?,answerable,"electrical engineering, information technology, architecture, and genetics and bioengineering",548,mirza,,llm_checked,
-q0208,ibu_fenms,en,What does the Department of Dentistry emphasise?,answerable,hands-on training in real-life scenarios,1886,mirza,,llm_checked,
-q0209,ibu_fenms,en,How many departments does the faculty present?,answerable,six,929,mirza,,llm_checked,
-q0210,ibu_fenms,en,What does the Department of Information Technologies emphasise?,answerable,real-world problem solving and professional lab mentoring,1142,mirza,,llm_checked,
-q0211,ibu_fenms,en,How is the faculty's international perspective visible?,answerable,through participation in European projects,2425,mirza,,llm_checked,
-q0212,ibu_fenms,bs,Koliko kosta skolarina na prvom ciklusu informacionih tehnologija?,unanswerable_plausible,,,mirza,,llm_checked,
-q0213,ibu_fenms,bs,"Ko je dekan Fakulteta za inženjering, prirodne i medicinske nauke?",unanswerable_plausible,,,mirza,,llm_checked,
-q0214,ibu_fenms,bs,Koliko studenata trenutno studira na fakultetu?,unanswerable_plausible,,,mirza,,llm_checked,
-q0215,ibu_fenms,bs,Kako se zovu laboratorije Odsjeka za genetiku i bioinženjering?,unanswerable_plausible,,,mirza,,llm_checked,
-q0216,ibu_fenms,bs,U kojoj zgradi se nalaze laboratorije fakulteta?,unanswerable_plausible,,,mirza,,llm_checked,
-q0217,ibu_fenms,en,What is the minimum grade average for a full tuition exemption?,unanswerable_plausible,,,mirza,,llm_checked,
-q0218,ibu_fenms,en,Which companies does the faculty collaborate with?,unanswerable_plausible,,,mirza,,llm_checked,
-q0219,ibu_fenms,en,Which European projects does the faculty take part in?,unanswerable_plausible,,,mirza,,llm_checked,
-q0220,ibu_fenms,en,How many students are admitted to Dentistry each year?,unanswerable_plausible,,,mirza,,llm_checked,
-q0221,ibu_fenms,en,Which programming languages are taught in the Department of Information Technologies?,unanswerable_plausible,,,mirza,,llm_checked,
-q0222,ibu_fenms,bs,Koliko je visok Mount Everest?,out_of_scope,,,mirza,,llm_checked,
-q0223,ibu_fenms,bs,Kako se pravi domaći hljeb?,out_of_scope,,,mirza,,llm_checked,
-q0224,ibu_fenms,en,How many strings does a violin have?,out_of_scope,,,mirza,,llm_checked,
-q0225,ibu_fenms,en,When does the next tram to Baščaršija leave?,out_of_scope,,,mirza,,llm_checked,
-q0226,ibu_projects,bs,Koliko je tekućih projekata navedeno na stranici?,answerable,osam,296,mirza,,llm_checked,
-q0227,ibu_projects,bs,Ko koordinira projekat SFFACCEL?,answerable,Hochschule München University of Applied Sciences,1437,mirza,,llm_checked,
-q0228,ibu_projects,bs,Koliki je budzet projekta SFFACCEL?,answerable,"749.212,5 €",1586,mirza,,llm_checked,
-q0229,ibu_projects,bs,Cime se bavi projekat GeoNetSee?,answerable,praćenje nestabilnog terena u stvarnom vremenu,720,mirza,,llm_checked,
-q0230,ibu_projects,bs,Koliko stavki ima lista završenih projekata?,answerable,36,1738,mirza,,llm_checked,
-q0231,ibu_projects,en,Who funds the SFFACCEL project?,answerable,the HEI Initiative of the European Institute of Innovation and Technology,1486,mirza,,llm_checked,
-q0232,ibu_projects,en,When does SFFACCEL run?,answerable,from 2023 to 2026,1606,mirza,,llm_checked,
-q0233,ibu_projects,en,What does the CIRCE project counter?,answerable,accent discrimination in education,1792,mirza,,llm_checked,
-q0234,ibu_projects,en,Which country's participation in Horizon Europe does IPH SAS aim to increase?,answerable,Bosnia and Herzegovina,543,mirza,,llm_checked,
-q0235,ibu_projects,en,What did the INSTREAM project introduce?,answerable,student research mobilities,2017,mirza,,llm_checked,
-q0236,ibu_projects,en,What is the AIRCOM project about?,answerable,applying artificial intelligence in radio communication systems,1906,mirza,,llm_checked,
-q0237,ibu_projects,bs,Koliko partnera ima projekat Unis 4 EU?,unanswerable_plausible,,,mirza,,llm_checked,
-q0238,ibu_projects,bs,Koliki je budžet projekta GeoNetSee?,unanswerable_plausible,,,mirza,,llm_checked,
-q0239,ibu_projects,bs,Ko vodi projekat TBEAI na univerzitetu?,unanswerable_plausible,,,mirza,,llm_checked,
-q0240,ibu_projects,bs,Kada je završen projekat ELEMEND?,unanswerable_plausible,,,mirza,,llm_checked,
-q0241,ibu_projects,bs,Koliko je univerzitet ukupno dobio novca iz EU projekata?,unanswerable_plausible,,,mirza,,llm_checked,
-q0242,ibu_projects,en,When did the CIRCE project start?,unanswerable_plausible,,,mirza,,llm_checked,
-q0243,ibu_projects,en,Which country coordinates NanoThink?,unanswerable_plausible,,,mirza,,llm_checked,
-q0244,ibu_projects,en,How many students took part in INSTREAM?,unanswerable_plausible,,,mirza,,llm_checked,
-q0245,ibu_projects,en,What is the budget of the BOOST project?,unanswerable_plausible,,,mirza,,llm_checked,
-q0246,ibu_projects,en,Who won the GTECH challenge?,unanswerable_plausible,,,mirza,,llm_checked,
-q0247,ibu_projects,bs,Koji je glavni grad Kanade?,out_of_scope,,,mirza,,llm_checked,
-q0248,ibu_projects,bs,Kako da očistim zahrđali nož?,out_of_scope,,,mirza,,llm_checked,
-q0249,ibu_projects,en,In what year did the Titanic sink?,out_of_scope,,,mirza,,llm_checked,
-q0250,ibu_projects,en,How do I knit a wool scarf?,out_of_scope,,,mirza,,llm_checked,
-q0251,ibu_erasmus,bs,Kada su potpisani sporazumi o djelimičnom učešću u programu Erasmus+?,answerable,19. juna 2014.,200,mirza,,llm_checked,
-q0252,ibu_erasmus,bs,Gdje je održan treći ministarski sastanak Platforme Zapadnog Balkana?,answerable,u Briselu,415,mirza,,llm_checked,
-q0253,ibu_erasmus,bs,Za koji period danas Bosna i Hercegovina radi u programu Erasmus+?,answerable,2021–2027,581,mirza,,llm_checked,
-q0254,ibu_erasmus,bs,Kroz koliko kljucnih aktivnosti je organizovan novi program Erasmus+?,answerable,četiri,1020,mirza,,llm_checked,
-q0255,ibu_erasmus,bs,Sta obuhvata prva kljucna aktivnost?,answerable,mobilnost pojedinaca radi učenja,1079,mirza,,llm_checked,
-q0256,ibu_erasmus,bs,Koja kancelarija na univerzitetu daje dodatne informacije o programu?,answerable,Kancelarija za međunarodne odnose,2269,mirza,,llm_checked,
-q0257,ibu_erasmus,en,Which three countries signed agreements on 19 June 2014?,answerable,"Albania, Bosnia and Herzegovina and Montenegro",164,mirza,,llm_checked,
-q0258,ibu_erasmus,en,What is Key Action 4?,answerable,the Jean Monnet action,2105,mirza,,llm_checked,
-q0259,ibu_erasmus,en,Which office does the university refer to for more information on the programme in the country?,answerable,the National Erasmus+ Office in Bosnia and Herzegovina,954,mirza,,llm_checked,
-q0260,ibu_erasmus,en,What does Key Action 2 concern?,answerable,cooperation among organisations and institutions,1637,mirza,,llm_checked,
-q0261,ibu_erasmus,en,Together with institutions from which countries is IBU listed in the Western Balkans?,answerable,"Albania, Kosovo and Montenegro",787,mirza,,llm_checked,
-q0262,ibu_erasmus,bs,Koliko Erasmus+ sporazuma je potpisao Internacionalni Burch univerzitet?,unanswerable_plausible,,,mirza,,llm_checked,
-q0263,ibu_erasmus,bs,Koliki je mjesečni iznos Erasmus+ stipendije?,unanswerable_plausible,,,mirza,,llm_checked,
-q0264,ibu_erasmus,bs,Do kada traje prijava za Erasmus+ razmjenu?,unanswerable_plausible,,,mirza,,llm_checked,
-q0265,ibu_erasmus,bs,S kojim univerzitetom u Njemačkoj IBU ima Erasmus+ sporazum?,unanswerable_plausible,,,mirza,,llm_checked,
-q0266,ibu_erasmus,bs,Koliko studenata IBU-a godišnje ode na razmjenu?,unanswerable_plausible,,,mirza,,llm_checked,
-q0267,ibu_erasmus,en,How long does an Erasmus+ exchange semester last?,unanswerable_plausible,,,mirza,,llm_checked,
-q0268,ibu_erasmus,en,Which language test is required for an Erasmus+ application?,unanswerable_plausible,,,mirza,,llm_checked,
-q0269,ibu_erasmus,en,Which Erasmus+ partner university is in Turkey?,unanswerable_plausible,,,mirza,,llm_checked,
-q0270,ibu_erasmus,en,When was the first IBU student sent on an Erasmus+ mobility?,unanswerable_plausible,,,mirza,,llm_checked,
-q0271,ibu_erasmus,en,How many ECTS credits must be completed during the exchange?,unanswerable_plausible,,,mirza,,llm_checked,
-q0272,ibu_erasmus,bs,Koja je najduža rijeka u Africi?,out_of_scope,,,mirza,,llm_checked,
-q0273,ibu_erasmus,bs,Kako se pravi tufahija?,out_of_scope,,,mirza,,llm_checked,
-q0274,ibu_erasmus,en,What is the population of Japan?,out_of_scope,,,mirza,,llm_checked,
-q0275,ibu_erasmus,en,How do I change a car tyre?,out_of_scope,,,mirza,,llm_checked,
-q0276,ibu_accreditation,bs,Koliko akreditacija je univerzitet dobio tokom akademske 2019/2020. godine?,answerable,tri akreditacije,907,mirza,,llm_checked,
-q0277,ibu_accreditation,bs,Kada je ministarstvo donijelo odluku o akreditaciji?,answerable,20. januara 2020. godine,1537,mirza,,llm_checked,
-q0278,ibu_accreditation,bs,Koliko kriterija je univerzitet ispunio u potpunosti?,answerable,devet,1452,mirza,,llm_checked,
-q0279,ibu_accreditation,bs,Koliko dugo BAC postavlja standarde u nezavisnom visokom obrazovanju?,answerable,više od 30 godina,1685,mirza,,llm_checked,
-q0280,ibu_accreditation,bs,Gdje se nalazi Kancelarija za standardizaciju i osiguranje kvaliteta?,answerable,"u zgradi A, u prizemlju",2457,mirza,,llm_checked,
-q0281,ibu_accreditation,en,Which British agency accredited the university?,answerable,the British Accreditation Council (BAC),1161,mirza,,llm_checked,
-q0282,ibu_accreditation,en,What are the working hours of the quality assurance office?,answerable,from 8 a.m. to 4 p.m.,2617,mirza,,llm_checked,
-q0283,ibu_accreditation,en,On what basis did BAC award the accreditation?,answerable,on the basis of quality management and teaching,2190,mirza,,llm_checked,
-q0284,ibu_accreditation,en,Which agency from Bosnia and Herzegovina accredited the university?,answerable,the Agency for the Development of Higher Education and Quality Assurance of Bosnia and Herzegovina,1058,mirza,,llm_checked,
-q0285,ibu_accreditation,en,Which two organisations is BAC a full member of?,answerable,the European Association for Quality Assurance in Higher Education (ENQA) and the International Network of Quality Assurance Agencies in Higher Education (INQAAHE),1982,mirza,,llm_checked,
-q0286,ibu_accreditation,en,What can students have recognised thanks to accreditation?,answerable,their ECTS credits,647,mirza,,llm_checked,
-q0287,ibu_accreditation,bs,Do kada važi akreditacija BAC-a?,unanswerable_plausible,,,mirza,,llm_checked,
-q0288,ibu_accreditation,bs,Koliko kosta postupak akreditacije?,unanswerable_plausible,,,mirza,,llm_checked,
-q0289,ibu_accreditation,bs,"Koji kriterij je ispunjen samo značajno, a ne u potpunosti?",unanswerable_plausible,,,mirza,,llm_checked,
-q0290,ibu_accreditation,bs,Kada univerzitet ponovo prolazi reakreditaciju?,unanswerable_plausible,,,mirza,,llm_checked,
-q0291,ibu_accreditation,bs,Ko rukovodi Kancelarijom za standardizaciju i osiguranje kvaliteta?,unanswerable_plausible,,,mirza,,llm_checked,
-q0292,ibu_accreditation,en,When does the BAC accreditation expire?,unanswerable_plausible,,,mirza,,llm_checked,
-q0293,ibu_accreditation,en,Which study programmes have international programme accreditation?,unanswerable_plausible,,,mirza,,llm_checked,
-q0294,ibu_accreditation,en,Who chaired the commission of experts?,unanswerable_plausible,,,mirza,,llm_checked,
-q0295,ibu_accreditation,en,How many members did the commission of experts have?,unanswerable_plausible,,,mirza,,llm_checked,
-q0296,ibu_accreditation,en,How often does the quality assurance office survey students?,unanswerable_plausible,,,mirza,,llm_checked,
-q0297,ibu_accreditation,bs,Koji je najviši vrh Bosne i Hercegovine?,out_of_scope,,,mirza,,llm_checked,
-q0298,ibu_accreditation,bs,Kako se presađuje kaktus?,out_of_scope,,,mirza,,llm_checked,
-q0299,ibu_accreditation,en,What is the speed of light?,out_of_scope,,,mirza,,llm_checked,
-q0300,ibu_accreditation,en,Where can I buy concert tickets in Sarajevo tonight?,out_of_scope,,,mirza,,llm_checked,
+q0151,ibu_kk_igman_burch,bs,Kada je osnovan klub?,answerable,20.02.1970,436,tarik,kerim,llm_checked,train
+q0152,ibu_kk_igman_burch,bs,Kako se klub zvao kada je osnovan?,answerable,Omladinski košarkaški klub Ilidža,483,tarik,kerim,llm_checked,train
+q0153,ibu_kk_igman_burch,bs,Od koje godine klub nosi ime KK Igman?,answerable,1972,646,tarik,kerim,llm_checked,train
+q0154,ibu_kk_igman_burch,bs,u kojoj ligi se klub danas takmici,answerable,u A1 ligi,1525,tarik,kerim,llm_checked,train
+q0155,ibu_kk_igman_burch,bs,Koliko je sportskih stipendija IBU dodijelio u posljednjih pet godina?,answerable,više od 150 sportskih stipendija,2088,tarik,kerim,llm_checked,train
+q0156,ibu_kk_igman_burch,bs,U kojoj sezoni je kadetska ekipa osvojila državno prvenstvo?,answerable,2002/2003,1187,tarik,kerim,llm_checked,train
+q0157,ibu_kk_igman_burch,en,In which year did KK Igman reach the First League?,answerable,1976,837,tarik,kerim,llm_checked,train
+q0158,ibu_kk_igman_burch,en,How many times were the club's juniors champions of Bosnia and Herzegovina?,answerable,three times,1166,tarik,kerim,llm_checked,train
+q0159,ibu_kk_igman_burch,en,What did the club win in the 2008/2009 season?,answerable,the A1 League,1454,tarik,kerim,llm_checked,train
+q0160,ibu_kk_igman_burch,en,In which league did the club compete in the former Yugoslavia?,answerable,the Second Republic League,662,tarik,kerim,llm_checked,train
+q0161,ibu_kk_igman_burch,en,How can the players study while playing for the club?,answerable,sports scholarships,1916,tarik,kerim,llm_checked,train
+q0162,ibu_kk_igman_burch,en,What teams does the club have?,answerable,senior and youth teams,1950,tarik,kerim,llm_checked,train
+q0163,ibu_kk_igman_burch,bs,Ko je trener KK Igman Burch?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0164,ibu_kk_igman_burch,bs,U kojoj dvorani klub igra domaće utakmice?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0165,ibu_kk_igman_burch,bs,Koliko titula prvaka Premijer lige je klub osvojio?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0166,ibu_kk_igman_burch,bs,Ko je kapiten ekipe?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0167,ibu_kk_igman_burch,bs,koliko igraca ima seniorska ekipa,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0168,ibu_kk_igman_burch,en,Who is the president of the club?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0169,ibu_kk_igman_burch,en,How much does a ticket for a home game cost?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0170,ibu_kk_igman_burch,en,What are the club's colours?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0171,ibu_kk_igman_burch,en,How many players received sports scholarships this season?,unanswerable_plausible,,,tarik,kerim,llm_checked,train
+q0172,ibu_kk_igman_burch,bs,Koliko traje let od Sarajeva do Istanbula?,out_of_scope,,,tarik,kerim,llm_checked,train
+q0173,ibu_kk_igman_burch,bs,Koja je najduža rijeka u Evropi?,out_of_scope,,,tarik,kerim,llm_checked,train
+q0174,ibu_kk_igman_burch,en,What is the boiling point of water?,out_of_scope,,,tarik,kerim,llm_checked,train
+q0175,ibu_kk_igman_burch,en,Who wrote Romeo and Juliet?,out_of_scope,,,tarik,kerim,llm_checked,train
+q0176,ibu_student_life,bs,Iz koliko zemalja dolaze studenti IBU-a?,answerable,više od 25 zemalja,258,tarik,kerim,llm_checked,val
+q0177,ibu_student_life,bs,Kada je održan Student Club Day 2026?,answerable,21.10.2026,1032,tarik,kerim,llm_checked,val
+q0178,ibu_student_life,bs,Od kada je biblioteka IBU-a članica sistema COBISS.BH?,answerable,Od oktobra 2026.,1449,tarik,kerim,llm_checked,val
+q0179,ibu_student_life,bs,Za koga je Microsoft Office 365 besplatan?,answerable,za sve aktivne e-mail naloge studenata i osoblja univerziteta,2113,tarik,kerim,llm_checked,val
+q0180,ibu_student_life,bs,kako se zove digitalni repozitorij univerziteta,answerable,EPRINTS,2349,tarik,kerim,llm_checked,val
+q0181,ibu_student_life,bs,U koliko klubova se studenti mogu uključiti?,answerable,"više od 30 klubova, udruženja i događaja",375,tarik,kerim,llm_checked,val
+q0182,ibu_student_life,en,Which software can students use with the campus-wide license?,answerable,MATLAB and Simulink,2302,tarik,kerim,llm_checked,val
+q0183,ibu_student_life,en,Which library system did the IBU library join?,answerable,COBISS.BH,1558,tarik,kerim,llm_checked,val
+q0184,ibu_student_life,en,What does SIS stand for?,answerable,Student Information System,2038,tarik,kerim,llm_checked,val
+q0185,ibu_student_life,en,What skills do clubs help students build?,answerable,"confidence, organizational and communication skills",1328,tarik,kerim,llm_checked,val
+q0186,ibu_student_life,en,With which library does IBU cooperate?,answerable,the National and University Library of Bosnia and Herzegovina,1713,tarik,kerim,llm_checked,val
+q0187,ibu_student_life,en,What did students do at Student Club Day 2026?,answerable,"met the clubs that are active at the university, learned what they do and found out how to join",1115,tarik,kerim,llm_checked,val
+q0188,ibu_student_life,bs,Koje je radno vrijeme biblioteke?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0189,ibu_student_life,bs,Koliko knjiga ima biblioteka IBU-a?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0190,ibu_student_life,bs,Koliko košta članarina u klubu?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0191,ibu_student_life,bs,Koliko je studenata došlo na Student Club Day 2026?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0192,ibu_student_life,bs,ko vodi SpeakUp Club,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0193,ibu_student_life,en,How many students are members of the ACM club?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0194,ibu_student_life,en,When is the next Student Club Day?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0195,ibu_student_life,en,How many computers are there in the library?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0196,ibu_student_life,en,What is the password for the student Wi-Fi?,unanswerable_plausible,,,tarik,kerim,llm_checked,val
+q0197,ibu_student_life,bs,Koja je valuta u Japanu?,out_of_scope,,,tarik,kerim,llm_checked,val
+q0198,ibu_student_life,bs,Kako se pravi bosanska kafa?,out_of_scope,,,tarik,kerim,llm_checked,val
+q0199,ibu_student_life,en,What is the tallest mountain in the world?,out_of_scope,,,tarik,kerim,llm_checked,val
+q0200,ibu_student_life,en,How do I renew my passport?,out_of_scope,,,tarik,kerim,llm_checked,val
+q0201,ibu_fenms,bs,"Koje godine je osnovan Fakultet za inženjering, prirodne i medicinske nauke?",answerable,2008,124,mirza,tarik,llm_checked,train
+q0202,ibu_fenms,bs,Na kojem nivou se nudi studij gradjevinarstva?,answerable,na nivou prvog ciklusa (BSc),666,mirza,tarik,llm_checked,train
+q0203,ibu_fenms,bs,Koji sistem studija navodi stranica sa skolarinama za ovaj fakultet?,answerable,3+2+3 godine,774,mirza,tarik,llm_checked,train
+q0204,ibu_fenms,bs,Koliko laboratorija ima Odsjek za genetiku i bioinženjering?,answerable,šest savremenih laboratorija,1392,mirza,tarik,llm_checked,train
+q0205,ibu_fenms,bs,Po čemu je program građevinarstva jedinstven u BiH i regiji?,answerable,jedini studij građevinarstva na engleskom jeziku u Bosni i Hercegovini i regiji,1659,mirza,tarik,llm_checked,train
+q0206,ibu_fenms,bs,Šta fakultet navodi kao svoj glavni cilj?,answerable,uspjeh studenata,2396,mirza,tarik,llm_checked,train
+q0207,ibu_fenms,en,Which programmes does the faculty offer at all three study cycles?,answerable,"electrical engineering, information technology, architecture, and genetics and bioengineering",548,mirza,tarik,llm_checked,train
+q0208,ibu_fenms,en,What does the Department of Dentistry emphasise?,answerable,hands-on training in real-life scenarios,1886,mirza,tarik,llm_checked,train
+q0209,ibu_fenms,en,How many departments does the faculty present?,answerable,six,929,mirza,tarik,llm_checked,train
+q0210,ibu_fenms,en,What does the Department of Information Technologies emphasise?,answerable,real-world problem solving and professional lab mentoring,1142,mirza,tarik,llm_checked,train
+q0211,ibu_fenms,en,How is the faculty's international perspective visible?,answerable,through participation in European projects,2425,mirza,tarik,llm_checked,train
+q0212,ibu_fenms,bs,Koliko kosta skolarina na prvom ciklusu informacionih tehnologija?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0213,ibu_fenms,bs,"Ko je dekan Fakulteta za inženjering, prirodne i medicinske nauke?",unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0214,ibu_fenms,bs,Koliko studenata trenutno studira na fakultetu?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0215,ibu_fenms,bs,Kako se zovu laboratorije Odsjeka za genetiku i bioinženjering?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0216,ibu_fenms,bs,U kojoj zgradi se nalaze laboratorije fakulteta?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0217,ibu_fenms,en,What is the minimum grade average for a full tuition exemption?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0218,ibu_fenms,en,Which companies does the faculty collaborate with?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0219,ibu_fenms,en,Which European projects does the faculty take part in?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0220,ibu_fenms,en,How many students are admitted to Dentistry each year?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0221,ibu_fenms,en,Which programming languages are taught in the Department of Information Technologies?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0222,ibu_fenms,bs,Koliko je visok Mount Everest?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0223,ibu_fenms,bs,Kako se pravi domaći hljeb?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0224,ibu_fenms,en,How many strings does a violin have?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0225,ibu_fenms,en,When does the next tram to Baščaršija leave?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0226,ibu_projects,bs,Koliko je tekućih projekata navedeno na stranici?,answerable,osam,296,mirza,tarik,llm_checked,test
+q0227,ibu_projects,bs,Ko koordinira projekat SFFACCEL?,answerable,Hochschule München University of Applied Sciences,1437,mirza,tarik,llm_checked,test
+q0228,ibu_projects,bs,Koliki je budzet projekta SFFACCEL?,answerable,"749.212,5 €",1586,mirza,tarik,llm_checked,test
+q0229,ibu_projects,bs,Cime se bavi projekat GeoNetSee?,answerable,praćenje nestabilnog terena u stvarnom vremenu,720,mirza,tarik,llm_checked,test
+q0230,ibu_projects,bs,Koliko stavki ima lista završenih projekata?,answerable,36,1738,mirza,tarik,llm_checked,test
+q0231,ibu_projects,en,Who funds the SFFACCEL project?,answerable,the HEI Initiative of the European Institute of Innovation and Technology,1486,mirza,tarik,llm_checked,test
+q0232,ibu_projects,en,When does SFFACCEL run?,answerable,from 2023 to 2026,1606,mirza,tarik,llm_checked,test
+q0233,ibu_projects,en,What does the CIRCE project counter?,answerable,accent discrimination in education,1792,mirza,tarik,llm_checked,test
+q0234,ibu_projects,en,Which country's participation in Horizon Europe does IPH SAS aim to increase?,answerable,Bosnia and Herzegovina,543,mirza,tarik,llm_checked,test
+q0235,ibu_projects,en,What did the INSTREAM project introduce?,answerable,student research mobilities,2017,mirza,tarik,llm_checked,test
+q0236,ibu_projects,en,What is the AIRCOM project about?,answerable,applying artificial intelligence in radio communication systems,1906,mirza,tarik,llm_checked,test
+q0237,ibu_projects,bs,Koliko partnera ima projekat Unis 4 EU?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0238,ibu_projects,bs,Koliki je budžet projekta GeoNetSee?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0239,ibu_projects,bs,Ko vodi projekat TBEAI na univerzitetu?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0240,ibu_projects,bs,Kada je završen projekat ELEMEND?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0241,ibu_projects,bs,Koliko je univerzitet ukupno dobio novca iz EU projekata?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0242,ibu_projects,en,When did the CIRCE project start?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0243,ibu_projects,en,Which country coordinates NanoThink?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0244,ibu_projects,en,How many students took part in INSTREAM?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0245,ibu_projects,en,What is the budget of the BOOST project?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0246,ibu_projects,en,Who won the GTECH challenge?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0247,ibu_projects,bs,Koji je glavni grad Kanade?,out_of_scope,,,mirza,tarik,llm_checked,test
+q0248,ibu_projects,bs,Kako da očistim zahrđali nož?,out_of_scope,,,mirza,tarik,llm_checked,test
+q0249,ibu_projects,en,In what year did the Titanic sink?,out_of_scope,,,mirza,tarik,llm_checked,test
+q0250,ibu_projects,en,How do I knit a wool scarf?,out_of_scope,,,mirza,tarik,llm_checked,test
+q0251,ibu_erasmus,bs,Kada su potpisani sporazumi o djelimičnom učešću u programu Erasmus+?,answerable,19. juna 2014.,200,mirza,tarik,llm_checked,train
+q0252,ibu_erasmus,bs,Gdje je održan treći ministarski sastanak Platforme Zapadnog Balkana?,answerable,u Briselu,415,mirza,tarik,llm_checked,train
+q0253,ibu_erasmus,bs,Za koji period danas Bosna i Hercegovina radi u programu Erasmus+?,answerable,2021–2027,581,mirza,tarik,llm_checked,train
+q0254,ibu_erasmus,bs,Kroz koliko kljucnih aktivnosti je organizovan novi program Erasmus+?,answerable,četiri,1020,mirza,tarik,llm_checked,train
+q0255,ibu_erasmus,bs,Sta obuhvata prva kljucna aktivnost?,answerable,mobilnost pojedinaca radi učenja,1079,mirza,tarik,llm_checked,train
+q0256,ibu_erasmus,bs,Koja kancelarija na univerzitetu daje dodatne informacije o programu?,answerable,Kancelarija za međunarodne odnose,2269,mirza,tarik,llm_checked,train
+q0257,ibu_erasmus,en,Which three countries signed agreements on 19 June 2014?,answerable,"Albania, Bosnia and Herzegovina and Montenegro",164,mirza,tarik,llm_checked,train
+q0258,ibu_erasmus,en,What is Key Action 4?,answerable,the Jean Monnet action,2105,mirza,tarik,llm_checked,train
+q0259,ibu_erasmus,en,Which office does the university refer to for more information on the programme in the country?,answerable,the National Erasmus+ Office in Bosnia and Herzegovina,954,mirza,tarik,llm_checked,train
+q0260,ibu_erasmus,en,What does Key Action 2 concern?,answerable,cooperation among organisations and institutions,1637,mirza,tarik,llm_checked,train
+q0261,ibu_erasmus,en,Together with institutions from which countries is IBU listed in the Western Balkans?,answerable,"Albania, Kosovo and Montenegro",787,mirza,tarik,llm_checked,train
+q0262,ibu_erasmus,bs,Koliko Erasmus+ sporazuma je potpisao Internacionalni Burch univerzitet?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0263,ibu_erasmus,bs,Koliki je mjesečni iznos Erasmus+ stipendije?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0264,ibu_erasmus,bs,Do kada traje prijava za Erasmus+ razmjenu?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0265,ibu_erasmus,bs,S kojim univerzitetom u Njemačkoj IBU ima Erasmus+ sporazum?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0266,ibu_erasmus,bs,Koliko studenata IBU-a godišnje ode na razmjenu?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0267,ibu_erasmus,en,How long does an Erasmus+ exchange semester last?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0268,ibu_erasmus,en,Which language test is required for an Erasmus+ application?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0269,ibu_erasmus,en,Which Erasmus+ partner university is in Turkey?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0270,ibu_erasmus,en,When was the first IBU student sent on an Erasmus+ mobility?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0271,ibu_erasmus,en,How many ECTS credits must be completed during the exchange?,unanswerable_plausible,,,mirza,tarik,llm_checked,train
+q0272,ibu_erasmus,bs,Koja je najduža rijeka u Africi?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0273,ibu_erasmus,bs,Kako se pravi tufahija?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0274,ibu_erasmus,en,What is the population of Japan?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0275,ibu_erasmus,en,How do I change a car tyre?,out_of_scope,,,mirza,tarik,llm_checked,train
+q0276,ibu_accreditation,bs,Koliko akreditacija je univerzitet dobio tokom akademske 2019/2020. godine?,answerable,tri akreditacije,907,mirza,tarik,llm_checked,test
+q0277,ibu_accreditation,bs,Kada je ministarstvo donijelo odluku o akreditaciji?,answerable,20. januara 2020. godine,1537,mirza,tarik,llm_checked,test
+q0278,ibu_accreditation,bs,Koliko kriterija je univerzitet ispunio u potpunosti?,answerable,devet,1452,mirza,tarik,llm_checked,test
+q0279,ibu_accreditation,bs,Koliko dugo BAC postavlja standarde u nezavisnom visokom obrazovanju?,answerable,više od 30 godina,1685,mirza,tarik,llm_checked,test
+q0280,ibu_accreditation,bs,Gdje se nalazi Kancelarija za standardizaciju i osiguranje kvaliteta?,answerable,"u zgradi A, u prizemlju",2457,mirza,tarik,llm_checked,test
+q0281,ibu_accreditation,en,Which British agency accredited the university?,answerable,the British Accreditation Council (BAC),1161,mirza,tarik,llm_checked,test
+q0282,ibu_accreditation,en,What are the working hours of the quality assurance office?,answerable,from 8 a.m. to 4 p.m.,2617,mirza,tarik,llm_checked,test
+q0283,ibu_accreditation,en,On what basis did BAC award the accreditation?,answerable,on the basis of quality management and teaching,2190,mirza,tarik,llm_checked,test
+q0284,ibu_accreditation,en,Which agency from Bosnia and Herzegovina accredited the university?,answerable,the Agency for the Development of Higher Education and Quality Assurance of Bosnia and Herzegovina,1058,mirza,tarik,llm_checked,test
+q0285,ibu_accreditation,en,Which two organisations is BAC a full member of?,answerable,the European Association for Quality Assurance in Higher Education (ENQA) and the International Network of Quality Assurance Agencies in Higher Education (INQAAHE),1982,mirza,tarik,llm_checked,test
+q0286,ibu_accreditation,en,What can students have recognised thanks to accreditation?,answerable,their ECTS credits,647,mirza,tarik,llm_checked,test
+q0287,ibu_accreditation,bs,Do kada važi akreditacija BAC-a?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0288,ibu_accreditation,bs,Koliko kosta postupak akreditacije?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0289,ibu_accreditation,bs,"Koji kriterij je ispunjen samo značajno, a ne u potpunosti?",unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0290,ibu_accreditation,bs,Kada univerzitet ponovo prolazi reakreditaciju?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0291,ibu_accreditation,bs,Ko rukovodi Kancelarijom za standardizaciju i osiguranje kvaliteta?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0292,ibu_accreditation,en,When does the BAC accreditation expire?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0293,ibu_accreditation,en,Which study programmes have international programme accreditation?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0294,ibu_accreditation,en,Who chaired the commission of experts?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0295,ibu_accreditation,en,How many members did the commission of experts have?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0296,ibu_accreditation,en,How often does the quality assurance office survey students?,unanswerable_plausible,,,mirza,tarik,llm_checked,test
+q0297,ibu_accreditation,bs,Koji je najviši vrh Bosne i Hercegovine?,out_of_scope,,,mirza,tarik,llm_checked,test
+q0298,ibu_accreditation,bs,Kako se presađuje kaktus?,out_of_scope,,,mirza,tarik,llm_checked,test
+q0299,ibu_accreditation,en,What is the speed of light?,out_of_scope,,,mirza,tarik,llm_checked,test
+q0300,ibu_accreditation,en,Where can I buy concert tickets in Sarajevo tonight?,out_of_scope,,,mirza,tarik,llm_checked,test
