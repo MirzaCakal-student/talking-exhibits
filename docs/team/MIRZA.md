@@ -159,6 +159,36 @@ Piši svojim riječima: šta rad radi, šta nalazi, kako se odnosi na nas. Claud
 
 Najnoviji unos na vrhu. Piše Claude na kraju sesije (`TEAM_PLAN.md` §1.5).
 
+### 2026-12-16 — ispravke poslije Tarikovog pregleda (PR #19)
+- **Urađeno:** zamijenjena out_of_scope pitanja q0224, q0248, q0249 (doslovno ista kao q0175, q0172, q0150) te q0250 i q0298 (gotovo ista kao q0174 i q0198), da isto pitanje ne bude i u trainu i u testu. `ibu_fenms`: imenovano svih šest odsjeka (šesti je građevinarstvo). `ibu_accreditation`: tekst sada kaže da stranica poimenično navodi dvije agencije. `answer_start` ponovo izračunat skriptom.
+- **Provjera izvora (www.ibu.edu.ba, 16.12.2026):** stranica fakulteta ima šest linkova na odsjeke; stranica o akreditaciji kaže "three accreditations", a imenuje samo Agenciju (BiH) i BAC, treću ne navodi.
+- **BS pitanja bez kvačica su namjerna** (`HANDOFF.md`: ~20% BS pitanja; `docs/annotation_guidelines.md` §5.6).
+- **Stvarni rezultati:** 227 testova prolazi; validator javlja samo 100× prazan `checked_by`; tačnih duplikata pitanja nema. Novih eksperimenata nema.
+- **Sljedeće:** merge PR #19; Tarik popunjava `checked_by` i pravi split 6/2/4; zatim trening M i M-zs na Colabu.
+- **Blokade:** čeka se Tarikov split; trening treba GPU.
+
+### 2026-12-15 — glavna metoda (kod), 4 izloška i 100 pitanja
+- **Urađeno:**
+  - **M1 (kod):** `src/talking_exhibits/answerability.py` (parovi iz naših pitanja, max preko top-k pasusa, izbor praga), `scripts/train_classifier.py` (XLM-R cross-encoder, PyTorch petlja, seed 3004, `--no-own` za M-zs), `scripts/run_classifier.py` (val predikcije u formatu baseline-a; test samo s `--final-test --threshold`), `notebooks/train_colab.ipynb`, `tests/test_answerability.py` (8 testova).
+  - **M3 (dio):** `run_baselines.py` sada računa metrike preko `talking_exhibits.evaluate` i prag preko `answerability.choose_threshold`; rezultati na val su isti kao prije (provjereno: svi refuse P/R/F1 i false refusal identični).
+  - **M2:** 4 izloška (`ibu_fenms`, `ibu_projects`, `ibu_erasmus`, `ibu_accreditation`, BS + EN, 315–389 riječi) iz stranica www.ibu.edu.ba pročitanih 15.12.2026, bez imena, telefona i mailova; 100 pitanja q0201–q0300 (44 answerable / 40 plausible / 16 out_of_scope; 50 BS / 50 EN; `source = llm_checked`).
+- **Stvarni rezultati:** `uv run pytest` → 219 passed. Validator → samo 100× prazan `checked_by` (čeka Tarika). CPU smoke test treninga (64 SQuAD para, 1 epoha) prošao od treninga do val predikcija; brojevi iz smoke testa nisu rezultat i ne prijavljuju se.
+- **Sljedeće:** Mirza pregleda svoje izloške i pitanja (AI nacrt); Tarik provjerava q0201–q0300 i pravi novi split na 12 izložaka; Mirza pokreće pravi trening M i M-zs na Colabu (`notebooks/train_colab.ipynb`) i `run_classifier.py` na novom val; README sekcija za klasifikator (poslije pulla, jer je Kerim mijenjao README).
+- **Za Kerima:** `evaluate_all.py` računa AUROC samo za `b1_bm25` i `b1b_e5` (`RETRIEVAL_SCORE_SYSTEMS`); dodati `m` i `m_zs`, jer i oni imaju skor (veći = više za odgovor).
+- **Blokade:** pravi trening treba GPU (Colab/Kaggle).
+
+### 2026-11-26 — materijal za učenje odbrane
+- **Urađeno:** lokalni `study/mirza/Mirza_odbrana_ucenje.pdf` (14 strana): koncepti korak po korak, BM25 rastavljen po riječima na stvarnim val pitanjima, zadaci za računanje rukom, govor od 1 i 3 minute, teška pitanja, samotest. Kod i podaci nisu mijenjani.
+- **Stvarni rezultati:** novih eksperimenata nema; primjeri izračunati postojećim kodom na `data/` (npr. q0078 BM25 13.27, q0076 3.87).
+- **Sljedeće:** vježbati §9–§11 naglas; poslije M3 klasifikator.
+- **Blokade / čekam na:** nema.
+
+### 2026-11-25 — pregled mog M3 dijela za odbranu (PDF)
+- **Urađeno:** napravljen lokalni PDF `study/mirza/Mirza_M3_sta_sam_radio.pdf` (14 strana; nije u gitu): uloga, pipeline, mapa repoa, kod fajl po fajl, rezultati na val, ostali doprinosi, upotreba AI-a po AI_LOG-u, otvoreni zadaci, komande, pitanja za odbranu, Tarikov i Kerimov dio. Kod i podaci nisu mijenjani.
+- **Stvarni rezultati:** `uv run pytest` → 211 passed (Mirzina 3 test fajla → 37 passed). Novih eksperimenata nema.
+- **Sljedeće:** vježbati §9 PDF-a naglas, bez AI-a; poslije M3: moja 4 izloška i 100 pitanja, pa answerability klasifikator (XLM-R cross-encoder) i Methodology.
+- **Blokade / čekam na:** nema.
+
 ### 2026-11-23 — završna provjera za M3 (repo i 02 Paper)
 - **Urađeno:**
   - Repo na `main` (72b8b9d) provjeren: `uv run pytest` → 211 passed; validator → `OK (200 questions)`; split upisan u `questions.csv` (train 75 / val 25 / test 100); `results/metrics_val.md` odgovara `results/val_baselines.json`.

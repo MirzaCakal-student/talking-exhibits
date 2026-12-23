@@ -33,7 +33,16 @@ import pandas as pd
 # The package lives in src/ (the project is not installed as a package).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from talking_exhibits.answerability import (  # noqa: E402
+    ANSWER,
+    REFUSE,
+    choose_threshold,
+    to_gold_decision,
+)
+from talking_exhibits.answerability import decide as _decide  # noqa: E402
 from talking_exhibits.data import load_exhibits, load_questions  # noqa: E402
+from talking_exhibits.evaluate import false_refusal_rate  # noqa: E402
+from talking_exhibits.evaluate import refuse_metrics as _refuse_metrics  # noqa: E402
 from talking_exhibits.preprocess import chunk_exhibits  # noqa: E402
 from talking_exhibits.retrieval import (  # noqa: E402
     E5_MODEL_NAME,
@@ -45,61 +54,29 @@ from talking_exhibits.retrieval import (  # noqa: E402
 )
 
 SEED = 3004
-ANSWER, REFUSE = "answer", "refuse"
 
 
-def to_gold_decision(label):
-    """Three question classes -> two decisions. Only 'answerable' is answered."""
-    return ANSWER if label == "answerable" else REFUSE
-
-
-def refuse_metrics(gold, pred):
+def refuse_metrics(labels, pred):
     """Precision, recall and F1 of the class 'refuse', plus false refusal rate.
 
-    TODO(team): switch to talking_exhibits.evaluate.refuse_metrics once Kerim's
-    evaluate.py is in the repository, so every number comes from one place.
+    The numbers come from talking_exhibits.evaluate (Kerim's module), so every
+    system in the project is measured by the same code. ``labels`` are the
+    three gold classes; ``pred`` are answer/refuse decisions.
     """
-    gold = np.asarray(gold)
-    pred = np.asarray(pred)
-    true_refuse = int(((gold == REFUSE) & (pred == REFUSE)).sum())
-    false_refuse = int(((gold == ANSWER) & (pred == REFUSE)).sum())
-    missed_refuse = int(((gold == REFUSE) & (pred == ANSWER)).sum())
-    n_answerable = int((gold == ANSWER).sum())
-
-    precision = true_refuse / (true_refuse + false_refuse) if true_refuse + false_refuse else 0.0
-    recall = true_refuse / (true_refuse + missed_refuse) if true_refuse + missed_refuse else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    labels, pred = list(labels), [str(p) for p in pred]
+    m = _refuse_metrics(labels, pred)
     return {
-        "refuse_precision": precision,
-        "refuse_recall": recall,
-        "refuse_f1": f1,
+        "refuse_precision": m["precision"],
+        "refuse_recall": m["recall"],
+        "refuse_f1": m["f1"],
         # Share of answerable questions that the system wrongly refused.
-        "false_refusal_rate": false_refuse / n_answerable if n_answerable else 0.0,
+        "false_refusal_rate": false_refusal_rate(labels, pred),
     }
 
 
 def decide(scores, threshold):
     """Refuse when the best retrieval score is below the threshold."""
-    return np.where(np.asarray(scores) < threshold, REFUSE, ANSWER)
-
-
-def choose_threshold(scores, gold):
-    """Grid search: try a threshold between every two neighbouring scores.
-
-    Returns the threshold with the highest refuse-F1. Ties go to the lowest
-    threshold (it refuses the fewest questions).
-    """
-    unique = np.unique(scores)
-    candidates = [unique[0] - 1e-6]  # refuse nothing
-    candidates += [(a + b) / 2 for a, b in zip(unique, unique[1:])]
-    candidates += [unique[-1] + 1e-6]  # refuse everything
-
-    best_threshold, best_f1 = candidates[0], -1.0
-    for threshold in candidates:
-        f1 = refuse_metrics(gold, decide(scores, threshold))["refuse_f1"]
-        if f1 > best_f1:
-            best_threshold, best_f1 = float(threshold), f1
-    return best_threshold
+    return np.asarray(_decide(scores, threshold))
 
 
 def score_questions(questions, search, k):
@@ -134,12 +111,12 @@ def recall_at_k(questions, hits):
     return result
 
 
-def metrics_by_language(questions, gold, pred):
+def metrics_by_language(questions, labels, pred):
     """refuse_metrics for all questions and for each language separately."""
-    result = {"all": refuse_metrics(gold, pred)}
+    result = {"all": refuse_metrics(labels, pred)}
     for lang in sorted(questions["lang"].unique()):
         mask = (questions["lang"] == lang).to_numpy()
-        result[lang] = refuse_metrics(np.asarray(gold)[mask], np.asarray(pred)[mask])
+        result[lang] = refuse_metrics(np.asarray(labels)[mask], np.asarray(pred)[mask])
     return result
 
 
@@ -184,7 +161,8 @@ def main():
     print(f"  {len(exhibits)} exhibit texts -> {len(passages)} passages")
     print(f"  {len(questions)} questions: {questions['label'].value_counts().to_dict()}")
 
-    gold = questions["label"].map(to_gold_decision).to_numpy()
+    labels = questions["label"].to_numpy()  # three gold classes, for the metrics
+    gold = questions["label"].map(to_gold_decision).to_numpy()  # answer/refuse, saved in the CSVs
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     report = {
@@ -204,7 +182,7 @@ def main():
 
     print("2. B0: always answer")
     pred = np.full(len(questions), ANSWER)
-    report["systems"]["b0"] = {"metrics": metrics_by_language(questions, gold, pred)}
+    report["systems"]["b0"] = {"metrics": metrics_by_language(questions, labels, pred)}
     save_predictions(out_dir, questions, "b0", np.nan, np.nan, pred, gold)
 
     print("3. B1: BM25 + threshold")
@@ -212,11 +190,11 @@ def main():
     scores, hits = score_questions(
         questions, lambda q, e, lang, k: bm25_search(q, e, lang, bm25_index, k), args.k
     )
-    threshold = choose_threshold(scores, gold)
+    threshold = choose_threshold(scores, list(labels))
     pred = decide(scores, threshold)
     report["systems"]["b1_bm25"] = {
         "threshold": threshold,
-        "metrics": metrics_by_language(questions, gold, pred),
+        "metrics": metrics_by_language(questions, labels, pred),
         f"recall_at_{args.k}": recall_at_k(questions, hits),
     }
     save_predictions(out_dir, questions, "b1_bm25", scores, threshold, pred, gold)
@@ -228,11 +206,11 @@ def main():
         scores, hits = score_questions(
             questions, lambda q, e, lang, k: e5_search(q, e, lang, e5_index, k), args.k
         )
-        threshold = choose_threshold(scores, gold)
+        threshold = choose_threshold(scores, list(labels))
         pred = decide(scores, threshold)
         report["systems"]["b1b_e5"] = {
             "threshold": threshold,
-            "metrics": metrics_by_language(questions, gold, pred),
+            "metrics": metrics_by_language(questions, labels, pred),
             f"recall_at_{args.k}": recall_at_k(questions, hits),
         }
         save_predictions(out_dir, questions, "b1b_e5", scores, threshold, pred, gold)
