@@ -42,3 +42,4 @@ Each member commits their own work from their own GitHub account. Update this fi
 | 11.12.2026 | Tarik Hadrović | SQuAD 2.0 training pairs for the classifier (T1): prepare_squad.py, 44,000 pairs, 8 tests |
 | 15.12.2026 | Mirza Čakal | Answerability classifier code (answerability.py, train_classifier.py, run_classifier.py, Colab notebook, tests); baselines use the shared metrics; four exhibits (FENMS, projects, Erasmus+, accreditation) and 100 questions q0201–q0300 |
 | 23.12.2026 | Tarik Hadrović | Reviewed Mirza's 100 questions (q0201–q0300) and merged PR #19; final exhibit-level split on 12 exhibits (6/2/4, 150/50/100 questions, seed 3004), decision in HANDOFF §13 |
+| 23.12.2026 | Tarik Hadrović | New kappa sample for human-only annotation (51 questions, --exclude option); updated Dataset section with the final dataset |git add docs/AI_LOG.md CONTRIBUTIONS.md

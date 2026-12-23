@@ -21,8 +21,16 @@ ROOT = Path(__file__).resolve().parents[1]
 SEED = 3004
 
 
-def make_sample(questions: pd.DataFrame, per_author: int, seed: int = SEED) -> pd.DataFrame:
-    """Take per_author questions from every author, shuffle them and hide the labels."""
+def make_sample(
+    questions: pd.DataFrame, per_author: int, seed: int = SEED, exclude: set | None = None
+) -> pd.DataFrame:
+    """Take per_author questions from every author, shuffle them and hide the labels.
+
+    exclude: qids that must not be drawn, e.g. questions from an earlier sample
+    that the annotators have already seen with labels.
+    """
+    if exclude:
+        questions = questions[~questions["qid"].isin(exclude)]
     parts = []
     for author, group in questions.groupby("author", sort=True):
         if len(group) < per_author:
@@ -39,10 +47,16 @@ def main() -> None:
     parser.add_argument("--questions", type=Path, default=ROOT / "data/questions/questions.csv")
     parser.add_argument("--out", type=Path, default=ROOT / "data/questions/agreement/sample.csv")
     parser.add_argument("--per-author", type=int, default=25)
+    parser.add_argument(
+        "--exclude", type=Path, nargs="*", default=[], help="CSV files whose qids must not be drawn again"
+    )
     args = parser.parse_args()
 
     questions = pd.read_csv(args.questions, dtype=str, keep_default_na=False)
-    sample = make_sample(questions, args.per_author)
+    exclude = set()
+    for path in args.exclude:
+        exclude |= set(pd.read_csv(path, dtype=str, keep_default_na=False)["qid"])
+    sample = make_sample(questions, args.per_author, exclude=exclude)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     sample.to_csv(args.out, index=False, encoding="utf-8")
     print(f"wrote {len(sample)} questions to {args.out}")
