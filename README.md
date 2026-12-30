@@ -84,6 +84,33 @@ Always use `uv run`, so every command uses the package versions from `uv.lock`.
 
 ## How to run
 
+### Talking Exhibits web demo
+
+With the local Ollama service running, start the existing FastAPI app from the repository root:
+
+```bash
+# First-time model setup (in a separate terminal, with Ollama running):
+ollama pull qwen2.5:1.5b
+
+uv run uvicorn talking_exhibits.demo.app:create_app --factory --app-dir src --host 127.0.0.1 --port 8000
+```
+
+Open <http://127.0.0.1:8000/>. The homepage, searchable directory, exhibit text, About page,
+QR downloads and posters use the exhibit collection in `data/exhibits/`. They also work with
+Ollama offline. Sending a question needs Ollama. The interface supports Bosnian and English,
+and the exhibit language selects the retrieval corpus. Set `OLLAMA_MODEL` or `OLLAMA_BASE_URL`
+only if your local demo setup differs from the defaults.
+
+For a phone on the same trusted network, bind Uvicorn to `0.0.0.0` and set
+`TALKING_EXHIBITS_BASE_URL` to the reachable HTTP(S) origin, such as
+`http://192.168.1.5:8000` with your computer's actual LAN address. The QR centre exports
+individual SVGs and a ZIP of both languages. Its bilingual poster views print one A4 sheet per
+exhibit. Use **Print / Save as PDF** with browser headers and footers disabled. Scan a sample
+poster on the intended network before distributing it.
+
+See [frontend handoff](docs/frontend-handoff.md) for the design reference, QA results, optional
+evidence response and classifier integration contract.
+
 **Baselines on the validation split** (needs `data/exhibits/` and `data/processed/val.csv`):
 
 ```bash

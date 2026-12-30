@@ -159,3 +159,89 @@ def test_unknown_exhibit_displays_a_localized_page(client):
     assert response.status_code == 404
     assert demo.COPY["en"]["missing"] in response.text
     assert client.get("/exhibits/unknown/en/qr.svg").status_code == 404
+
+
+def test_opt_in_evidence_uses_the_classifier_approved_passage(monkeypatch):
+    answer = "310 kilograms"
+    mock_ollama(monkeypatch, answer)
+
+    def select(question, passages):
+        return next(text for text in reversed(passages) if answer in text)
+
+    with TestClient(demo.create_app(EXHIBITS, select_passage=select)) as client:
+        response = client.post(f"{CAR}/en/ask?evidence=true", json={"question": "How much does the car weigh?"})
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "answer"
+    assert result["message"] == answer
+    assert answer in result["evidence"]
+
+
+def test_opt_in_refusal_does_not_expose_retrieved_passages(client, monkeypatch):
+    mock_ollama(monkeypatch, "NOT_IN_TEXT")
+    response = client.post(f"{CAR}/en/ask?evidence=true", json={"question": "How much does the car weigh?"})
+    assert response.json() == {"status": "refuse", "message": demo.COPY["en"]["refused"]}
+
+
+def test_qr_archive_and_bilingual_poster_share_exact_destinations(monkeypatch):
+    from zipfile import ZipFile
+
+    make = Mock(wraps=demo.qrcode.make)
+    monkeypatch.setattr(demo.qrcode, "make", make)
+    origin = "https://museum.example"
+    with TestClient(demo.create_app(EXHIBITS, base_url=origin)) as client:
+        bundle = client.get("/qr/download.zip")
+        poster = client.get("/qr/posters/lipa_solar_car?lang=en")
+        assert client.get("/qr/posters/unknown").status_code == 404
+
+    assert bundle.status_code == 200
+    with ZipFile(io.BytesIO(bundle.content)) as archive:
+        for lang in ("bs", "en"):
+            assert ET.fromstring(archive.read(f"lipa_solar_car-{lang}.svg")).tag.endswith("}svg")
+            assert f'<section lang="{lang}"' in poster.text
+            assert f'href="{origin}{CAR}/{lang}"' in poster.text
+            assert f'src="{CAR}/{lang}/qr.svg"' in poster.text
+            assert any(call.args[0] == f"{origin}{CAR}/{lang}" for call in make.call_args_list)
+
+
+@pytest.mark.parametrize("lang", ["bs", "en"])
+def test_real_collection_is_complete_on_every_listing(lang):
+    exhibits = demo.load_exhibits(demo.EXHIBITS_DIR).query("lang == @lang")
+    placed = [exhibit_id for _, ids in demo.TOPICS for exhibit_id in ids]
+    assert sorted(placed) == sorted(exhibits.id)
+
+    with TestClient(demo.create_app()) as client:
+        for path in ("/", "/exhibits", "/qr"):
+            text = client.get(f"{path}?lang={lang}").text
+            assert all(f'href="/exhibits/{exhibit_id}/{lang}"' in text for exhibit_id in placed)
+            assert demo.CONTENT[lang]["other"] not in text
+
+
+@pytest.mark.parametrize("lang", ["bs", "en"])
+def test_homepage_examples_and_details_quote_the_real_exhibits(lang):
+    texts = {row.id: row.text for row in demo.load_exhibits(demo.EXHIBITS_DIR).itertuples() if row.lang == lang}
+    with TestClient(demo.create_app()) as client:
+        page = client.get(f"/?lang={lang}").text
+    for exhibit_id, question, answer in demo.EXAMPLES[lang]:
+        assert answer in texts[exhibit_id]
+        assert question in page
+        assert f'<mark class="answer-mark">{answer}</mark>' in page
+
+    assert demo.DETAILS.keys() == texts.keys()
+    for exhibit_id, detail in demo.DETAILS.items():
+        assert detail[lang][0].rstrip("+") in texts[exhibit_id]
+        assert detail[lang][1] in page
+
+
+def test_unlisted_exhibits_are_grouped_and_have_no_homepage_examples(client):
+    page = client.get("/?lang=en").text
+    assert demo.CONTENT["en"]["other"] in page
+    assert "<mark" not in page
+
+
+def test_every_passage_can_be_located_in_the_displayed_text():
+    # static/ask.js marks answers by searching the paragraphs joined with one space.
+    exhibits = demo.load_exhibits(demo.EXHIBITS_DIR)
+    shown = {(row.id, row.lang): " ".join(row.text.split("\n\n")) for row in exhibits.itertuples()}
+    for passage in demo.chunk_exhibits(exhibits).itertuples():
+        assert passage.text in shown[passage.exhibit_id, passage.lang]
