@@ -159,6 +159,26 @@ Piši svojim riječima: šta rad radi, šta nalazi, kako se odnosi na nas. Claud
 
 Najnoviji unos na vrhu. Piše Claude na kraju sesije (`TEAM_PLAN.md` §1.5).
 
+### 2026-12-30/31 — trening M i M-zs na Colabu, prag na novom val
+- **Urađeno:** oba modela istrenirana na Colabu (Tesla T4, `main` 0b90c4a, seed 3004, postavke iz notebooka: XLM-R base, 384, lr 2e-5, batch 16, 2 epohe). Split provjeren u ispisu: 6/2/4 izloška, 150/50/100 pitanja. Test set nije korišten.
+- **Zamka:** ćelija 3 u `notebooks/train_colab.ipynb` još ima `--val-exhibits 1 --test-exhibits 4` (split za 8 izložaka). U Colabu je ručno zamijenjena sa `build_dataset.py --no-update-source`; poslije je ispravljena i u repou.
+- **SQuAD val (2000 parova, prag 0,5):** M tačnost 0,764, F1(answerable) 0,778; M-zs 0,728 i 0,748.
+- **Naš val (50 pitanja, prag biran na istim pitanjima):**
+
+| Sistem | Prag | Refuse P | Refuse R | Refuse F1 | False refusal | F1 BS | F1 EN |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| B1 BM25 | 12,727 | 0,703 | 1,000 | 0,825 | 0,458 | 0,824 | 0,828 |
+| B1b e5 | 0,8293 | 0,778 | 0,808 | 0,792 | 0,250 | 0,839 | 0,727 |
+| M | 0,7443 | 0,800 | 0,769 | 0,784 | 0,208 | 0,815 | 0,750 |
+| M-zs | 0,5149 | 0,778 | 0,808 | 0,792 | 0,250 | 0,846 | 0,741 |
+
+- **Čitanje:** M na val nema bolji refuse-F1 od BM25. Ima najniži false refusal (5 od 24, BM25 11 od 24), ali propusti 6 od 26 pitanja koja treba odbiti (BM25 nijedno). Sva četiri sistema tačno odluče 39 od 50 pitanja, pa razlike u F1 ne treba tumačiti kao pobjedu. AUROC na val: BM25 0,859, M 0,838, e5 0,835, M-zs 0,830 (razlike su male). Bootstrap CI još nije izračunat. Sva četiri sistema tačno odbiju svih 7 out_of_scope pitanja; pogrešno odgovorena su samo `unanswerable_plausible`.
+- **Napomena:** B1 i B1b su pokrenuti samo kao provjera u privremenoj kopiji `main`-a; baseline fajlovi u `results/` nisu mijenjani. Zvanično pokretanje je Kerimovo.
+- **Sljedeće:** Kerim: B0/B1/B1b/B2 na novom val i `m`, `m_zs` u `RETRIEVAL_SCORE_SYSTEMS`; zatim tim zaključava konfiguraciju i pokreće test jednom; Mirza piše Methodology i README sekciju za klasifikator.
+- **Gdje su modeli:** lokalno u `models/answerability-m` i `models/answerability-m-zs` (nisu u gitu), rezerva je ZIP `talking_exhibits_models_and_results.zip` na Mirzinom IBU Driveu. Val fajlovi za `m` i `m_zs` su u `results/`. M ponovljen lokalno na CPU: iste sve odluke kao na Colabu.
+- **Blokade:** Kerimovi baseline-i (posebno B2) prije zaključavanja.
+- **Cilj:** sve gotovo do 03.01.2027.
+
 ### 2026-12-16 — ispravke poslije Tarikovog pregleda (PR #19)
 - **Urađeno:** zamijenjena out_of_scope pitanja q0224, q0248, q0249 (doslovno ista kao q0175, q0172, q0150) te q0250 i q0298 (gotovo ista kao q0174 i q0198), da isto pitanje ne bude i u trainu i u testu. `ibu_fenms`: imenovano svih šest odsjeka (šesti je građevinarstvo). `ibu_accreditation`: tekst sada kaže da stranica poimenično navodi dvije agencije. `answer_start` ponovo izračunat skriptom.
 - **Provjera izvora (www.ibu.edu.ba, 16.12.2026):** stranica fakulteta ima šest linkova na odsjeke; stranica o akreditaciji kaže "three accreditations", a imenuje samo Agenciju (BiH) i BAC, treću ne navodi.

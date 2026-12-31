@@ -1,0 +1,28 @@
+{
+  "system": "m",
+  "model": "models/answerability-m",
+  "split": "val",
+  "k": 3,
+  "threshold": 0.744289219379425,
+  "n": 50,
+  "metrics": {
+    "all": {
+      "refuse_precision": 0.8,
+      "refuse_recall": 0.7692307692307693,
+      "refuse_f1": 0.7843137254901961,
+      "false_refusal_rate": 0.20833333333333334
+    },
+    "bs": {
+      "refuse_precision": 0.8461538461538461,
+      "refuse_recall": 0.7857142857142857,
+      "refuse_f1": 0.8148148148148148,
+      "false_refusal_rate": 0.16666666666666666
+    },
+    "en": {
+      "refuse_precision": 0.75,
+      "refuse_recall": 0.75,
+      "refuse_f1": 0.75,
+      "false_refusal_rate": 0.25
+    }
+  }
+}
