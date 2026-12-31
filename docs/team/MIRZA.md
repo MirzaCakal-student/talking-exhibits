@@ -159,6 +159,15 @@ Piši svojim riječima: šta rad radi, šta nalazi, kako se odnosi na nas. Claud
 
 Najnoviji unos na vrhu. Piše Claude na kraju sesije (`TEAM_PLAN.md` §1.5).
 
+### 2026-12-31 — Methodology u 02 Paper i README za klasifikator
+- **Urađeno:** sekcija Methodology (3.1–3.9) upisana direktno u `02 Paper` na Driveu umjesto rezervisanog reda. AI nacrt po kodu u repou; Mirza ga tek treba pročitati i preraditi. PR #23 (val rezultati za M i M-zs) je mergan u `main`.
+- **Provjereno prema kodu i podacima:** 24 teksta → 105 pasusa; 150 naših parova (69 answerable, 81 refuse; 77 BS, 73 EN); postavke treninga, BM25 i B2.
+- **README:** dodana sekcija „M – Answerability classifier“ (priprema podataka, trening, prag na val, brza provjera bez GPU-a) i novi fajlovi u strukturi. M-zs ponovljen lokalno: iste odluke kao na Colabu.
+- **Neusklađeno u paperu (nije mijenjano, tuđe sekcije):** Dataset (Tarik) i Introduction/Results (Kerim) još opisuju 200 pitanja, 8 izložaka i split 75/25/100, a klasifikator kao planiran. Methodology već koristi konačno stanje: 12 izložaka, 150/50/100.
+- **Otvoreno:** izvor za Qwen 2.5 nije dodan u References (Kerim: provjeriti i dodati); AI_LOG i CONTRIBUTIONS redovi za 31.12. i vraćanje reda od 23.11.
+- **Sljedeće:** Mirza čita Methodology i README; Kerimovi baseline-i i B2, zaključavanje, jedno pokretanje testa.
+- **Cilj:** test 01.01., paper spreman za zajednički pregled 03.01.
+
 ### 2026-12-30/31 — trening M i M-zs na Colabu, prag na novom val
 - **Urađeno:** oba modela istrenirana na Colabu (Tesla T4, `main` 0b90c4a, seed 3004, postavke iz notebooka: XLM-R base, 384, lr 2e-5, batch 16, 2 epohe). Split provjeren u ispisu: 6/2/4 izloška, 150/50/100 pitanja. Test set nije korišten.
 - **Zamka:** ćelija 3 u `notebooks/train_colab.ipynb` još ima `--val-exhibits 1 --test-exhibits 4` (split za 8 izložaka). U Colabu je ručno zamijenjena sa `build_dataset.py --no-update-source`; poslije je ispravljena i u repou.
