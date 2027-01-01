@@ -215,6 +215,22 @@ Svako objašnjava svoj dio; Feedback se poslije upisuje u `HANDOFF.md` §13.
 
 Najnoviji unos na vrhu. Piše Claude na kraju sesije (`TEAM_PLAN.md` §1.5).
 
+### 2026-12-30 — Novi izgled demo interfejsa po uzoru na IBU
+
+- **Urađeno:** novi vizuelni sistem (Oswald i Inter lokalno, IBU plava i zlatna), početna s tri stvarna primjera i 12 kompaktnih kartica izložaka u četiri teme, prelazi između stranica i animacije markera, zbirka po temama, stranica izloška koja označava odgovor u tekstu, QR centar, A4 plakati i stranica o projektu. Fajlovi: `demo/templates/page.html`, `demo/static/`, `demo/content.py`, prikaz u `demo/app.py`, `tests/test_demo.py`. Model, retrieval, API i podaci nisu mijenjani. Detalji su u [frontend handoffu](../frontend-handoff.md).
+- **Stvarni rezultati:** 237 testova prolazi. Nema horizontalnog prelijevanja u 90 kombinacija stranice, jezika i širine. Odgovor i odbijanje provjereni su s pravim `qwen2.5:1.5b`.
+- **Sljedeće:** Kerim pregleda izgled i sam upisuje CONTRIBUTIONS i AI_LOG. Prije štampe postaviti `TALKING_EXHIBITS_BASE_URL` i skenirati jedan plakat telefonom.
+- **Blokade / čekam na:** trenirani klasifikator (model, tokenizer, mapa oznaka, prag). B2 i dalje odbija mnoga odgovoriva pitanja, posebno na engleskom, a ponekad odgovori pogrešno.
+- **Ciljevi do sljedećeg roka:** izabrati pitanja za demo uživo i povezati klasifikator kada bude spreman.
+
+### 2026-12-14 — Redizajn dvojezičnog demo interfejsa
+
+- **Urađeno:** početna, pretraživa zbirka, stranice izložaka s odlomkom kao dokazom, QR centar, A4 plakati i stranica o projektu. Upute i provjere su u [frontend handoffu](../frontend-handoff.md).
+- **Stvarni rezultati:** 214 testova prolazi. Chrome provjera rasporeda na 320, 390, 768 i 1440 px za oba jezika. Ollama uživo vraća odbijanje; prikaz odgovora i dokaza provjeren je kontrolisanim odgovorom iz teksta izloška.
+- **Sljedeće:** Kerim pregleda izmjene i sam upisuje CONTRIBUTIONS i AI_LOG. Prije štampe postaviti QR adresu koja radi s telefona.
+- **Blokade / čekam na:** verzionirani XLM-R model, tokenizer, mapu oznaka i prag s validacijskog skupa.
+- **Cilj:** provjeriti adapter i demo na mreži za prezentaciju.
+
 ### 2026-11-22 — PR #8 i završna priprema podataka za M3
 
 - Kerim Hodžić (`kerim279`) pripremio je M3 paket i razriješio CSV konflikt za PR #8. Commit `af3effc` je na GitHubu i čuva jedno zaglavlje, 200 jedinstvenih pitanja i svih 93 Unicode raspona. Prošlo je 208 testova. PR je otvoren bez konflikta. Na GitHubu još nema evidentirane recenzije ili rezultata provjera.
