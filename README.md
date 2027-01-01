@@ -158,8 +158,7 @@ B2 produces binary decisions without continuous confidence
 scores. Therefore, AUROC and risk–coverage results are not
 available for this baseline.
 
-The current experiment evaluates validation data only.
-The held-out test set remains untouched.
+This script reads validation data only.
 
 After updating the dataset split, regenerate all baseline
 predictions before running the evaluation script.
@@ -171,6 +170,18 @@ uv run python scripts/run_baselines.py --exhibits tests/fixtures/exhibits --ques
 ```
 
 Numbers from the fixtures only show that the code runs; they are not project results.
+
+### Evaluation and final test
+
+```bash
+uv run python scripts/evaluate_all.py     # all six systems -> results/metrics_val.json and .md
+uv run python scripts/plot_results.py     # figures in results/figures/
+uv run python scripts/analyze_errors.py   # wrong decisions for manual review -> results/errors.csv
+```
+
+The test set is evaluated once, with a configuration that all three members have approved.
+`scripts/final_test.py` refuses to run without the approvals or if a locked file has changed.
+The steps and the disclosures are in [docs/final_test_protocol.md](docs/final_test_protocol.md).
 
 **Reproducibility:** the random seed is fixed to `3004` in every script, and the baselines are
 deterministic (same input, same numbers).

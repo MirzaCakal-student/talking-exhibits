@@ -409,6 +409,17 @@ Only human-authored or human-verified questions may be included in the held-out 
 
 Any AI assistance must be documented according to the team's AI usage rules.
 
+### AI-assisted agreement labels
+
+The course professor approved AI-assisted annotation on the condition that the annotator personally reviews and approves every recommendation. For the second agreement sample (`data/questions/agreement/sample_human.csv`, 51 questions) this procedure applies to the annotator who uses it:
+
+1. An AI assistant reads each question, the exhibit text in the same language and these guidelines. It does not use the gold labels or the labels of the other annotator. The 10 validation questions in the sample are an exception to full blindness, because the same assistant had worked with their labels during error analysis. Twelve questions in the sample belong to the test split; this is recorded in the [final test protocol](final_test_protocol.md).
+2. It recommends one label with a short reason and, where one exists, the supporting passage. Borderline cases are marked.
+3. The annotator reads the question and the text, then approves or corrects each recommendation. There is no bulk approval, and nothing is saved before this step.
+4. The file `data/questions/agreement/<name>_ai_assisted.csv` keeps the approved label (`label`), the recommendation (`ai_label`) and any label given before the recommendation was shown (`label_before_ai`).
+
+These labels are human-verified but not independent, because the annotator sees a recommendation first. Cohen's kappa that uses them must be reported as agreement with AI-assisted labels, stating for each annotator whether AI was used. If both annotators use AI recommendations, the value does not show independent human agreement. It may be calculated for the paper only after all three members accept this procedure in place of the planned annotation without AI.
+
 ## 9. Independent review
 
 Each question must be checked by a team member other than its author. Record that member in `checked_by` after the independent review of the accepted row. Author verification for `source=llm_checked` leaves `checked_by` pending until that separate review occurs.

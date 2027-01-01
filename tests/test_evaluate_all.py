@@ -182,8 +182,8 @@ def test_invalid_prediction_labels_are_rejected(tmp_path, gold, predictions, lab
 
 
 @pytest.mark.parametrize("column, value, message", [
-    ("qid", "", "must predict every validation qid exactly once"),
-    ("qid", " \t", "must predict every validation qid exactly once"),
+    ("qid", "", "must predict every qid exactly once"),
+    ("qid", " \t", "must predict every qid exactly once"),
     ("system", "", "invalid system"),
     ("system", " \t", "invalid system"),
 ])
@@ -350,14 +350,14 @@ def test_cli_checks_prediction_gold_by_qid(tmp_path, gold, predictions, monkeypa
     out = tmp_path / "output"
     monkeypatch.setattr(sys, "argv", [
         "evaluate_all.py", "--gold", str(gold_path),
-        "--predictions", str(pred_path), "--out", str(out), "--bootstrap", "10",
+        "--predictions", str(pred_path), "--out", str(out), "--bootstrap", "10", "--allow-missing",
     ])
 
     if stale_gold:
         with pytest.raises(SystemExit) as error:
             ea.main()
         assert error.value.code == 1
-        assert "predictions.csv: gold decisions disagree with validation labels for qids: ['q0001']" in capsys.readouterr().err
+        assert "predictions.csv: gold decisions disagree with the gold labels for qids: ['q0001']" in capsys.readouterr().err
         assert not out.exists()
     else:
         ea.main()
@@ -368,3 +368,86 @@ def test_cli_checks_prediction_gold_by_qid(tmp_path, gold, predictions, monkeypa
         assert overall["risk_coverage"][-1]["risk"] == 4 / 6
         markdown = (out / "metrics_val.md").read_text(encoding="utf-8")
         assert "| b1_bm25 | all | 0.000 | 7 |" in markdown
+
+
+@pytest.mark.parametrize("system", ["m", "m_zs"])
+def test_classifier_probabilities_get_score_metrics(gold, predictions, system):
+    frame = predictions.assign(system=system, score=["0.9", "0.8", "0.7", "0.3", "0.2", "0.1"])
+    report = ea.calculate(gold, frame, bootstrap=10, seed=3004)
+    overall = report["systems"][system]["overall"]
+    assert overall["refusal_auroc"] == 1.0  # both answerable questions have the highest scores
+    assert overall["risk_coverage"][2] == {"threshold": 0.8, "coverage": 2 / 6, "risk": 0.0}
+
+
+def test_systems_are_compared_on_the_same_questions(gold, predictions):
+    better = predictions.assign(system="m", pred=["answer", "answer"] + ["refuse"] * 4)
+    report = ea.calculate(gold, pd.concat([predictions, better]), bootstrap=50, seed=3004)
+
+    (comparison,) = report["comparisons"]
+    assert (comparison["system"], comparison["baseline"]) == ("m", "b1_bm25")
+    assert comparison["refuse_f1"]["difference"] == 1 - 0.75
+    assert comparison["false_refusal_rate"]["difference"] == -0.5
+    low, high = comparison["refuse_f1"]["ci95"]
+    assert 0 <= low <= high <= 1
+    assert "| m − b1_bm25 |" in ea.render_markdown(report)
+
+
+def test_saved_answers_are_scored_against_gold_spans(tmp_path, gold, predictions):
+    gold = gold.assign(answer_text=["eight", "the main hall", "", "", "", ""])
+    b2 = predictions.assign(
+        system="b2", score="", answer=["Eight", "", "", "a wrong quote", "", ""],
+    )
+    gold_path = write_csv(tmp_path, "val.csv", gold)
+    write_csv(tmp_path, "val_predictions_b1.csv", predictions)
+    write_csv(tmp_path, "val_predictions_b2.csv", b2)
+    loaded_gold = ea.read_gold(gold_path)
+    loaded = ea.read_predictions(str(tmp_path / "val_predictions_*.csv"), set(gold.qid))
+
+    report = ea.calculate(loaded_gold, loaded, bootstrap=10, seed=3004)
+
+    quality = report["systems"]["b2"]["answer_quality"]
+    assert (quality["n_answerable"], quality["n_answered"], quality["token_f1"]) == (2, 1, 0.5)
+    assert report["systems"]["b1_bm25"]["answer_quality"] is None
+    assert "## Answer quality" in ea.render_markdown(report)
+
+
+@pytest.mark.parametrize("answers", [["", "", "", "x", "", ""], ["x", "y", "", "x", "", ""]])
+def test_answer_text_must_agree_with_the_decision(tmp_path, gold, predictions, answers):
+    path = write_csv(tmp_path, "b2.csv", predictions.assign(answer=answers))
+    with pytest.raises(ValueError, match="answer text disagrees with pred"):
+        ea.read_predictions(str(path), set(gold.qid))
+
+
+def test_cli_requires_all_six_systems(tmp_path, gold, predictions, monkeypatch, capsys):
+    gold_path = write_csv(tmp_path, "val.csv", gold)
+    pred_path = write_csv(tmp_path, "predictions.csv", predictions)
+    out = tmp_path / "output"
+    monkeypatch.setattr(sys, "argv", [
+        "evaluate_all.py", "--gold", str(gold_path), "--predictions", str(pred_path), "--out", str(out),
+    ])
+    with pytest.raises(SystemExit) as error:
+        ea.main()
+    assert error.value.code == 1
+    assert "missing systems: ['b0', 'b1b_e5', 'b2', 'm', 'm_zs']" in capsys.readouterr().err
+    assert not out.exists()
+
+
+def test_final_test_reads_only_test_files_and_keeps_validation_reports(tmp_path, gold, predictions, monkeypatch):
+    gold_path = write_csv(tmp_path, "test.csv", gold.assign(split="test"))
+    write_csv(tmp_path, "test_predictions_b1.csv", predictions)
+    (tmp_path / "metrics_val.json").write_text("validation report", encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", [
+        "evaluate_all.py", "--final-test", "--gold", str(gold_path),
+        "--predictions", str(tmp_path / "test_predictions_*.csv"), "--out", str(tmp_path),
+        "--bootstrap", "10", "--allow-missing",
+    ])
+    ea.main()
+    assert (tmp_path / "metrics_val.json").read_text(encoding="utf-8") == "validation report"
+    assert json.loads((tmp_path / "metrics_test.json").read_text(encoding="utf-8"))["dataset"] == "test"
+    assert (tmp_path / "metrics_test.md").read_text(encoding="utf-8").startswith("# Test evaluation\n")
+
+
+def test_final_test_rejects_validation_rows(tmp_path, gold):
+    path = write_csv(tmp_path, "test.csv", gold)
+    with pytest.raises(ValueError, match="split must contain only 'test'"):
+        ea.read_gold(path, split="test")

@@ -1,4 +1,8 @@
-"""Export validation decision errors for manual review (minimum 10, target 20)."""
+"""Export decision errors for manual review (minimum 10, target 20).
+
+Validation: uv run python scripts/analyze_errors.py               -> results/errors.csv
+Final test: uv run python scripts/analyze_errors.py --final-test  -> results/errors_test.csv
+"""
 
 import argparse
 from pathlib import Path
@@ -18,6 +22,9 @@ CATEGORIES = (
     "greška u gold labeli",
     "dijakritici ili sleng",
     "prevod",
+    # Added after reading the validation errors: none of the six above fits these two.
+    "drugačiji izraz nego u tekstu",
+    "malo informativnih riječi u pitanju",
 )
 
 
@@ -55,14 +62,19 @@ def attach_reviews(errors: pd.DataFrame, path: Path) -> pd.DataFrame:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gold", type=Path, default=ROOT / "data/processed/val.csv")
-    parser.add_argument("--predictions", default=str(ROOT / "results/val_predictions_*.csv"))
-    parser.add_argument("--out", type=Path, default=ROOT / "results/errors.csv")
+    parser.add_argument("--final-test", action="store_true", help="errors of the finished test run")
+    parser.add_argument("--gold", type=Path, help="default: data/processed/<split>.csv")
+    parser.add_argument("--predictions", help="default: results/<split>_predictions_*.csv")
+    parser.add_argument("--out", type=Path, help="default: results/errors.csv or results/errors_test.csv")
     parser.epilog = "Allowed review categories: " + ", ".join(CATEGORIES)
     args = parser.parse_args()
+    split = "test" if args.final_test else "val"
+    args.gold = args.gold or ROOT / f"data/processed/{split}.csv"
+    args.predictions = args.predictions or str(ROOT / f"results/{split}_predictions_*.csv")
+    args.out = args.out or ROOT / ("results/errors_test.csv" if args.final_test else "results/errors.csv")
 
     try:
-        gold = read_gold(args.gold)
+        gold = read_gold(args.gold, split)
         decisions = expected_decisions(gold)
         predictions = read_predictions(args.predictions, set(decisions), gold_decisions=decisions)
         errors = attach_reviews(find_errors(gold, predictions), args.out)

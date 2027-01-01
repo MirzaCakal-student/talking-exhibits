@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import math
 import random
+import re
+from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from itertools import groupby
 from numbers import Real
@@ -400,3 +402,80 @@ def bootstrap_ci(
         _percentile(scores, 0.025),
         _percentile(scores, 0.975),
     )
+
+
+def bootstrap_difference_ci(
+    metric_fn: Callable[[list[str], list[str]], float],
+    gold: Iterable[str],
+    pred_a: Iterable[str],
+    pred_b: Iterable[str],
+    n: int = 1000,
+    seed: int = 3004,
+) -> tuple[float, float]:
+    """95% interval for metric(A) - metric(B) on the same resampled questions.
+
+    Both systems answered the same questions, so every draw uses the same rows
+    for both. If the interval contains 0, the data do not show a difference.
+    """
+    gold, pred_a = _prepare(gold, pred_a)
+    gold, pred_b = _prepare(gold, pred_b)
+
+    rng = random.Random(seed)
+    differences = []
+    for _ in range(n):
+        rows = [rng.randrange(len(gold)) for _ in gold]
+        sampled_gold = [gold[i] for i in rows]
+        differences.append(
+            metric_fn(sampled_gold, [pred_a[i] for i in rows])
+            - metric_fn(sampled_gold, [pred_b[i] for i in rows])
+        )
+
+    differences.sort()
+    return _percentile(differences, 0.025), _percentile(differences, 0.975)
+
+
+def _answer_tokens(text: str) -> list[str]:
+    """Lowercase words and numbers; punctuation is dropped, diacritics are kept."""
+    return re.findall(r"\w+", text.casefold())
+
+
+def exact_match(answer: str, gold_answer: str) -> bool:
+    """Same words in the same order, ignoring case and punctuation."""
+    return _answer_tokens(answer) == _answer_tokens(gold_answer)
+
+
+def token_f1(answer: str, gold_answer: str) -> float:
+    """Word overlap between an answer and the gold span (as in SQuAD)."""
+    predicted, expected = _answer_tokens(answer), _answer_tokens(gold_answer)
+    shared = sum((Counter(predicted) & Counter(expected)).values())
+    if not shared:
+        return 0.0
+    precision, recall = shared / len(predicted), shared / len(expected)
+    return 2 * precision * recall / (precision + recall)
+
+
+def answer_quality(
+    gold: Sequence[str], gold_answers: Sequence[str], answers: Sequence[str]
+) -> dict:
+    """Score answer texts on the answerable questions; an empty answer is a refusal.
+
+    exact_match and token_f1 average over ALL answerable questions, so a refused
+    one counts as 0. The *_answered versions average only over answered ones.
+    """
+    rows = [
+        (answer, expected)
+        for label, expected, answer in zip(gold, gold_answers, answers, strict=True)
+        if label == "answerable"
+    ]
+    answered = [(answer, expected) for answer, expected in rows if answer]
+    em_total = sum(exact_match(*row) for row in answered)
+    f1_total = sum(token_f1(*row) for row in answered)
+
+    return {
+        "n_answerable": len(rows),
+        "n_answered": len(answered),
+        "exact_match": _divide(em_total, len(rows)),
+        "token_f1": _divide(f1_total, len(rows)),
+        "exact_match_answered": em_total / len(answered) if answered else None,
+        "token_f1_answered": f1_total / len(answered) if answered else None,
+    }
