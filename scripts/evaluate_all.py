@@ -1,9 +1,13 @@
 
-"""Evaluate validation-set baseline predictions only (K-4).
+"""Evaluate all six systems on the same questions (K-4).
 
-Run: uv run python scripts/evaluate_all.py
-Expected prediction columns: qid,system,score,pred (answer/refuse).
-Never load the held-out test set for threshold selection.
+Validation (default):   uv run python scripts/evaluate_all.py
+Final test, only after scripts/final_test.py ran with the locked configuration:
+                        uv run python scripts/evaluate_all.py --final-test
+
+Expected prediction columns: qid,system,score,pred (answer/refuse). An optional
+answer column is scored against the gold answer spans. This script only reads
+finished decisions; it never chooses a threshold.
 """
 
 from __future__ import annotations
@@ -24,7 +28,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from talking_exhibits.evaluate import (
     acceptance_score_metrics,
+    answer_quality,
     bootstrap_ci,
+    bootstrap_difference_ci,
     confusion,
     false_refusal_rate,
     macro_f1,
@@ -37,20 +43,25 @@ LABELS = (
     "out_of_scope",
 )
 LANGS = ("bs", "en")
-# These exports use the best retrieval score. Higher means more likely to answer.
-RETRIEVAL_SCORE_SYSTEMS = {"b1_bm25", "b1b_e5"}
+SYSTEMS = ("b0", "b1_bm25", "b1b_e5", "b2", "m", "m_zs")
+# Scores of these systems have a known direction: higher means more likely to answer.
+# b1_bm25/b1b_e5: best retrieval score; m/m_zs: highest p(answerable) over the passages.
+RETRIEVAL_SCORE_SYSTEMS = {"b1_bm25", "b1b_e5", "m", "m_zs"}
+# RQ2 compares the main method with the baselines; m_zs shows the effect of our own data.
+COMPARISONS = (("m", "b1_bm25"), ("m", "b1b_e5"), ("m", "b2"), ("m", "m_zs"))
+TITLES = {"val": "Validation", "test": "Test"}
 
 
-def read_gold(path: Path) -> pd.DataFrame:
-    """Load and validate only the validation gold labels."""
-    if path.name != "val.csv":
+def read_gold(path: Path, split: str = "val") -> pd.DataFrame:
+    """Load and check the gold labels of one split (validation by default)."""
+    if path.name != f"{split}.csv":
         raise ValueError(
-            "Only a validation file named val.csv is allowed"
+            f"Only a file named {split}.csv is allowed"
         )
 
     if not path.is_file():
         raise FileNotFoundError(
-            f"Validation CSV not found: {path}"
+            f"{TITLES[split]} CSV not found: {path}"
         )
 
     gold = pd.read_csv(
@@ -62,14 +73,14 @@ def read_gold(path: Path) -> pd.DataFrame:
 
     if missing:
         raise ValueError(
-            f"Validation CSV lacks columns: {sorted(missing)}"
+            f"{TITLES[split]} CSV lacks columns: {sorted(missing)}"
         )
 
     if "split" in gold.columns:
-        invalid_splits = sorted(set(gold["split"]) - {"val"})
+        invalid_splits = sorted(set(gold["split"]) - {split})
         if invalid_splits:
             raise ValueError(
-                "Validation CSV split must contain only 'val'; "
+                f"{TITLES[split]} CSV split must contain only '{split}'; "
                 f"invalid values: {invalid_splits}"
             )
 
@@ -79,7 +90,7 @@ def read_gold(path: Path) -> pd.DataFrame:
         or gold.qid.str.strip().eq("").any()
     ):
         raise ValueError(
-            "Validation qids must be nonempty and unique"
+            f"{TITLES[split]} qids must be nonempty and unique"
         )
 
     if (
@@ -87,10 +98,13 @@ def read_gold(path: Path) -> pd.DataFrame:
         or not gold.lang.isin(LANGS).all()
     ):
         raise ValueError(
-            "Invalid validation labels or languages"
+            f"Invalid {TITLES[split].lower()} labels or languages"
         )
 
-    return gold[["qid", "label", "lang"]]
+    columns = ["qid", "label", "lang"]
+    if "answer_text" in gold.columns:
+        columns.append("answer_text")
+    return gold[columns]
 
 
 def read_predictions(
@@ -145,7 +159,7 @@ def read_predictions(
             mismatched = frame.loc[expected.notna() & frame["gold"].ne(expected), "qid"]
             if not mismatched.empty:
                 raise ValueError(
-                    f"{path.name}: gold decisions disagree with validation labels "
+                    f"{path.name}: gold decisions disagree with the gold labels "
                     f"for qids: {mismatched.head().tolist()}"
                 )
 
@@ -165,10 +179,19 @@ def read_predictions(
                         f"{path.name}: score must be finite"
                     )
 
-        frames.append(
-            frame[["qid", "system", "score", "pred"]]
-        )
+        columns = ["qid", "system", "score", "pred"]
+        if "answer" in frame.columns:
+            answered = frame["answer"].str.strip().ne("")
+            if not answered.eq(frame["pred"].eq("answer")).all():
+                raise ValueError(
+                    f"{path.name}: answer text disagrees with pred "
+                    "(a refusal has no text, an answer must have one)"
+                )
+            columns.append("answer")
 
+        frames.append(frame[columns])
+
+    # Systems without saved answer texts get NaN in the answer column.
     predictions = pd.concat(
         frames, ignore_index=True
     )
@@ -180,7 +203,7 @@ def read_predictions(
             "Duplicate (system, qid) predictions"
         )
 
-    # Every baseline must predict every validation question.
+    # Every system must predict every question of the split.
     for system, rows in predictions.groupby("system"):
         actual_qids = set(rows.qid)
 
@@ -193,7 +216,7 @@ def read_predictions(
             )
 
             raise ValueError(
-                f"{system}: must predict every validation "
+                f"{system}: must predict every "
                 f"qid exactly once; missing={missing[:5]}, "
                 f"extra={extra[:5]}"
             )
@@ -257,10 +280,11 @@ def calculate(
     pred_df: pd.DataFrame,
     bootstrap: int,
     seed: int,
+    split: str = "val",
 ) -> dict:
     """Evaluate each system overall, by language and gold class."""
     report = {
-        "dataset": "validation",
+        "dataset": TITLES[split].lower(),
         "seed": seed,
         "bootstrap_samples": bootstrap,
         "systems": {},
@@ -350,17 +374,58 @@ def calculate(
                     ),
                 }
 
+        system_report["answer_quality"] = None
+        if "answer" in frame and "answer_text" in gold_df and frame["answer"].notna().all():
+            answers = frame.set_index("qid")["answer"].reindex(gold_df["qid"]).str.strip()
+            system_report["answer_quality"] = answer_quality(
+                gold, gold_df["answer_text"].tolist(), answers.tolist()
+            )
+
         report["systems"][system] = system_report
 
+    report["comparisons"] = compare_systems(gold_df, pred_df, bootstrap, seed)
     return report
+
+
+def compare_systems(
+    gold_df: pd.DataFrame, pred_df: pd.DataFrame, bootstrap: int, seed: int
+) -> list[dict]:
+    """Differences between the main method and each baseline, with paired intervals."""
+    gold = gold_df["label"].tolist()
+    decisions = {
+        system: frame.set_index("qid")["pred"].reindex(gold_df["qid"]).tolist()
+        for system, frame in pred_df.groupby("system")
+    }
+    metrics = {
+        "refuse_f1": lambda g, p: refuse_metrics(g, p)["f1"],
+        "macro_f1": macro_f1,
+        "false_refusal_rate": false_refusal_rate,
+    }
+
+    rows = []
+    for system, baseline in COMPARISONS:
+        if system not in decisions or baseline not in decisions:
+            continue
+        row = {"system": system, "baseline": baseline}
+        for name, metric in metrics.items():
+            a, b = decisions[system], decisions[baseline]
+            row[name] = {
+                "difference": metric(gold, a) - metric(gold, b),
+                "ci95": list(bootstrap_difference_ci(metric, gold, a, b, bootstrap, seed)),
+            }
+        rows.append(row)
+    return rows
 
 
 def render_markdown(report: dict) -> str:
     """Create a report table suitable for the project paper."""
+    is_test = report["dataset"] == "test"
     lines = [
-        "# Validation evaluation",
+        "# Test evaluation" if is_test else "# Validation evaluation",
         "",
         (
+            "Held-out test questions, run once with the configuration locked on validation data."
+            if is_test else
             "Only validation data are evaluated; "
             "these are **not test-set results**."
         ),
@@ -460,11 +525,12 @@ def render_markdown(report: dict) -> str:
         "",
         "## Score-based evaluation",
         "",
-        "Higher BM25 and e5 scores favor answering. Refusal AUROC uses lower scores "
+        "Higher BM25 and e5 scores and higher classifier probabilities favor answering. Refusal AUROC uses lower scores "
         "to rank unanswerable questions and requires both binary classes.",
         "Risk is the share of accepted questions labeled unanswerable. "
         "Coverage is the share of all questions accepted.",
-        "Only subsets with complete scores of known direction have curve points in `metrics_val.json`.",
+        "Only subsets with complete scores of known direction have curve points in "
+        f"`metrics_{'test' if is_test else 'val'}.json`.",
         "",
         "| System | Language | Refusal AUROC | Risk–coverage points |",
         "| --- | --- | ---: | ---: |",
@@ -478,6 +544,49 @@ def render_markdown(report: dict) -> str:
             curve_points = len(curve) if curve is not None else "N/A"
             lines.append(f"| {system} | {language} | {auroc_text} | {curve_points} |")
 
+    if report.get("comparisons"):
+        lines.extend([
+            "",
+            "## Paired differences",
+            "",
+            "Both systems are measured on the same resampled questions. "
+            "An interval that contains 0 does not show a difference.",
+            "",
+            "| Systems | Refuse F1 | 95% CI | Macro-F1 | 95% CI | False refusal rate | 95% CI |",
+            "| --- | ---: | --- | ---: | --- | ---: | --- |",
+        ])
+        for row in report["comparisons"]:
+            cells = []
+            for name in ("refuse_f1", "macro_f1", "false_refusal_rate"):
+                low, high = row[name]["ci95"]
+                cells.append(f"{row[name]['difference']:+.3f} | [{low:+.3f}, {high:+.3f}]")
+            lines.append(f"| {row['system']} − {row['baseline']} | {' | '.join(cells)} |")
+
+    scored = {
+        system: values["answer_quality"]
+        for system, values in report["systems"].items() if values.get("answer_quality")
+    }
+    if scored:
+        lines.extend([
+            "",
+            "## Answer quality",
+            "",
+            "Answer texts compared with the gold spans of answerable questions. "
+            "A refused answerable question counts as 0 in the first two columns.",
+            "",
+            "| System | Exact match | Token F1 | Answered | Exact match (answered) | Token F1 (answered) |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
+        ])
+        for system, quality in scored.items():
+            answered = [
+                f"{quality[key]:.3f}" if quality[key] is not None else "N/A"
+                for key in ("exact_match_answered", "token_f1_answered")
+            ]
+            lines.append(
+                f"| {system} | {quality['exact_match']:.3f} | {quality['token_f1']:.3f} | "
+                f"{quality['n_answered']}/{quality['n_answerable']} | {' | '.join(answered)} |"
+            )
+
     return "\n".join(lines) + "\n"
 
 
@@ -487,15 +596,16 @@ def main() -> None:
     )
 
     parser.add_argument(
-        "--gold",
-        type=Path,
-        default=ROOT / "data/processed/val.csv",
+        "--final-test",
+        action="store_true",
+        help="evaluate the finished test predictions of the locked configuration",
     )
+    parser.add_argument("--gold", type=Path, help="default: data/processed/<split>.csv")
+    parser.add_argument("--predictions", help="default: results/<split>_predictions_*.csv")
     parser.add_argument(
-        "--predictions",
-        default=str(
-            ROOT / "results/val_predictions_*.csv"
-        ),
+        "--allow-missing",
+        action="store_true",
+        help="evaluate fewer than the six systems (checks only, not for the report)",
     )
     parser.add_argument(
         "--out",
@@ -514,6 +624,9 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+    split = "test" if args.final_test else "val"
+    gold_path = args.gold or ROOT / f"data/processed/{split}.csv"
+    pattern = args.predictions or str(ROOT / f"results/{split}_predictions_*.csv")
 
     if args.bootstrap < 1:
         parser.error(
@@ -521,20 +634,24 @@ def main() -> None:
         )
 
     try:
-        gold = read_gold(args.gold)
+        gold = read_gold(gold_path, split)
         gold_decisions = expected_decisions(gold)
 
         pred = read_predictions(
-            args.predictions,
+            pattern,
             set(gold_decisions),
             gold_decisions=gold_decisions,
         )
+        missing_systems = sorted(set(SYSTEMS) - set(pred["system"]))
+        if missing_systems and not args.allow_missing:
+            raise ValueError(f"missing systems: {missing_systems}")
 
         report = calculate(
             gold,
             pred,
             args.bootstrap,
             args.seed,
+            split,
         )
 
         args.out.mkdir(
@@ -542,7 +659,7 @@ def main() -> None:
             exist_ok=True,
         )
 
-        (args.out / "metrics_val.json").write_text(
+        (args.out / f"metrics_{split}.json").write_text(
             json.dumps(
                 report,
                 indent=2,
@@ -551,7 +668,7 @@ def main() -> None:
             encoding="utf-8",
         )
 
-        (args.out / "metrics_val.md").write_text(
+        (args.out / f"metrics_{split}.md").write_text(
             render_markdown(report),
             encoding="utf-8",
         )
@@ -565,11 +682,11 @@ def main() -> None:
 
     print(
         f"OK: evaluated {len(report['systems'])} systems "
-        f"on {len(gold)} validation questions"
+        f"on {len(gold)} {TITLES[split].lower()} questions"
     )
     print(
-        f"Wrote {args.out / 'metrics_val.json'} "
-        f"and {args.out / 'metrics_val.md'}"
+        f"Wrote {args.out / f'metrics_{split}.json'} "
+        f"and {args.out / f'metrics_{split}.md'}"
     )
 
 

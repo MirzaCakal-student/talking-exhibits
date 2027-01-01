@@ -6,8 +6,8 @@
     "overlap": 30,
     "exhibits": "data/exhibits",
     "questions": "data/processed/val.csv",
-    "n_questions": 25,
-    "n_passages": 72,
+    "n_questions": 50,
+    "n_passages": 105,
     "threshold_selected_on": "the same (validation) questions that are reported"
   },
   "systems": {
@@ -34,25 +34,25 @@
       }
     },
     "b1_bm25": {
-      "threshold": 7.980498028559755,
+      "threshold": 12.727386816150997,
       "metrics": {
         "all": {
-          "refuse_precision": 0.8235294117647058,
+          "refuse_precision": 0.7027027027027027,
           "refuse_recall": 1.0,
-          "refuse_f1": 0.9032258064516129,
-          "false_refusal_rate": 0.2727272727272727
+          "refuse_f1": 0.8253968253968255,
+          "false_refusal_rate": 0.4583333333333333
         },
         "bs": {
           "refuse_precision": 0.7,
           "refuse_recall": 1.0,
           "refuse_f1": 0.8235294117647058,
-          "false_refusal_rate": 0.6
+          "false_refusal_rate": 0.5
         },
         "en": {
-          "refuse_precision": 1.0,
+          "refuse_precision": 0.7058823529411765,
           "refuse_recall": 1.0,
-          "refuse_f1": 1.0,
-          "false_refusal_rate": 0.0
+          "refuse_f1": 0.8275862068965517,
+          "false_refusal_rate": 0.4166666666666667
         }
       },
       "recall_at_3": {
@@ -62,24 +62,24 @@
       }
     },
     "b1b_e5": {
-      "threshold": 0.8216257989406586,
+      "threshold": 0.8292537331581116,
       "metrics": {
         "all": {
-          "refuse_precision": 0.9230769230769231,
-          "refuse_recall": 0.8571428571428571,
-          "refuse_f1": 0.888888888888889,
-          "false_refusal_rate": 0.09090909090909091
+          "refuse_precision": 0.7777777777777778,
+          "refuse_recall": 0.8076923076923077,
+          "refuse_f1": 0.7924528301886792,
+          "false_refusal_rate": 0.25
         },
         "bs": {
-          "refuse_precision": 1.0,
-          "refuse_recall": 0.7142857142857143,
-          "refuse_f1": 0.8333333333333333,
-          "false_refusal_rate": 0.0
+          "refuse_precision": 0.7647058823529411,
+          "refuse_recall": 0.9285714285714286,
+          "refuse_f1": 0.8387096774193549,
+          "false_refusal_rate": 0.3333333333333333
         },
         "en": {
-          "refuse_precision": 0.875,
-          "refuse_recall": 1.0,
-          "refuse_f1": 0.9333333333333333,
+          "refuse_precision": 0.8,
+          "refuse_recall": 0.6666666666666666,
+          "refuse_f1": 0.7272727272727272,
           "false_refusal_rate": 0.16666666666666666
         }
       },

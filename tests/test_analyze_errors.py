@@ -120,3 +120,30 @@ def test_perfect_predictions_write_only_the_header(run_analysis):
     analysis.main()
 
     assert output.read_text(encoding="utf-8").splitlines() == [",".join(analysis.COLUMNS)]
+
+
+def test_final_test_errors_come_from_test_rows_only(tmp_path, monkeypatch, run_analysis):
+    val_gold = tmp_path / "val.csv"
+    gold = tmp_path / "test.csv"
+    gold.write_text(val_gold.read_text(encoding="utf-8").replace(",val\n", ",test\n"), encoding="utf-8")
+    predictions = tmp_path / "test_predictions.csv"
+    write_predictions(predictions, {"m": ["answer", "answer", "refuse", "refuse", "refuse"]})
+    output = tmp_path / "errors_test.csv"
+
+    def run(gold_path):
+        monkeypatch.setattr(sys, "argv", [
+            "analyze_errors.py", "--final-test", "--gold", str(gold_path),
+            "--predictions", str(predictions), "--out", str(output),
+        ])
+        analysis.main()
+
+    with pytest.raises(SystemExit):
+        run(val_gold)
+    assert not output.exists()
+    run(gold)
+    assert pd.read_csv(output)[["qid", "system", "pred"]].values.tolist() == [["q3", "m", "answer"]]
+
+
+@pytest.mark.parametrize("category", ["drugačiji izraz nego u tekstu", "malo informativnih riječi u pitanju"])
+def test_wording_categories_are_allowed(category):
+    assert category in analysis.CATEGORIES

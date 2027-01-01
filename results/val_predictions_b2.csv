@@ -1,26 +1,51 @@
-qid,system,score,pred
-q0076,b2,,refuse
-q0077,b2,,refuse
-q0078,b2,,refuse
-q0079,b2,,answer
-q0080,b2,,refuse
-q0081,b2,,refuse
-q0082,b2,,answer
-q0083,b2,,refuse
-q0084,b2,,refuse
-q0085,b2,,answer
-q0086,b2,,refuse
-q0087,b2,,refuse
-q0088,b2,,refuse
-q0089,b2,,refuse
-q0090,b2,,refuse
-q0091,b2,,answer
-q0092,b2,,refuse
-q0093,b2,,refuse
-q0094,b2,,refuse
-q0095,b2,,refuse
-q0096,b2,,refuse
-q0097,b2,,refuse
-q0098,b2,,refuse
-q0099,b2,,refuse
-q0100,b2,,refuse
+qid,system,score,pred,answer
+q0001,b2,,refuse,
+q0002,b2,,refuse,
+q0003,b2,,refuse,
+q0004,b2,,answer,"Diplomatski klub organizuje redovne aktivnosti i događaje za članove i širu javnost, podržavajući napore za stabilnu i mirnu Bosnu i Hercegovinu."
+q0005,b2,,answer,Business Development Club
+q0006,b2,,answer,3+2+3
+q0007,b2,,answer,3+2+3 godine
+q0008,b2,,refuse,
+q0009,b2,,refuse,
+q0010,b2,,refuse,
+q0011,b2,,refuse,
+q0012,b2,,refuse,
+q0013,b2,,refuse,
+q0014,b2,,refuse,
+q0015,b2,,refuse,
+q0016,b2,,refuse,
+q0017,b2,,refuse,
+q0018,b2,,answer,Tuition is grouped by study cycle and by domestic or international student category.
+q0019,b2,,refuse,
+q0020,b2,,refuse,
+q0021,b2,,refuse,
+q0022,b2,,refuse,
+q0023,b2,,refuse,
+q0024,b2,,refuse,
+q0025,b2,,refuse,
+q0176,b2,,answer,25 zemalja
+q0177,b2,,refuse,
+q0178,b2,,refuse,
+q0179,b2,,refuse,
+q0180,b2,,answer,"Univerzitet koristi i EPRINTS, digitalni repozitorij otvorenog koda."
+q0181,b2,,answer,30
+q0182,b2,,answer,Microsoft Office 365
+q0183,b2,,answer,COBISS.BH
+q0184,b2,,answer,SIS
+q0185,b2,,refuse,
+q0186,b2,,answer,COBISS.BH
+q0187,b2,,refuse,
+q0188,b2,,refuse,
+q0189,b2,,answer,"IBU ima i licencu za MATLAB za cijeli kampus, pa studenti mogu neograničeno koristiti MATLAB i Simulink na kampusu i van njega, na bilo kojem uređaju."
+q0190,b2,,refuse,
+q0191,b2,,refuse,
+q0192,b2,,answer,SpeakUp Club
+q0193,b2,,refuse,
+q0194,b2,,refuse,
+q0195,b2,,refuse,
+q0196,b2,,refuse,
+q0197,b2,,refuse,
+q0198,b2,,refuse,
+q0199,b2,,refuse,
+q0200,b2,,refuse,

@@ -15,10 +15,10 @@ Ti odlučuješ **kako se mjeri da li sistem radi**: guidelines za anotaciju, met
 | Fajl | Šta radi | Status |
 | --- | --- | --- |
 | `docs/annotation_guidelines.md` | Pravila za klase i granične slučajeve | ☐ (kasni) |
-| `src/talking_exhibits/evaluate.py` | Metrike, bootstrap CI, confusion matrice | ☐ |
-| `tests/test_metrics.py` | Testovi s ručno izračunatim primjerima | ☐ |
-| `scripts/data_analysis.py` | Tabele i grafike o podacima | ☐ |
-| `scripts/evaluate_all.py` | Jedna komanda → svi brojevi za paper | ☐ |
+| `src/talking_exhibits/evaluate.py` | Metrike, bootstrap CI, confusion matrice | ☑ |
+| `tests/test_metrics.py` | Testovi s ručno izračunatim primjerima | ☑ |
+| `scripts/data_analysis.py` | Tabele i grafike o podacima | ☑ |
+| `scripts/evaluate_all.py` | Jedna komanda → svi brojevi za paper | ☑ |
 | `src/talking_exhibits/llm_baseline.py` | B2 prompted LLM (poslije M3) | ☑ implementacija i testovi |
 | `demo/` | Web demo + QR (poslije glavne metode) | ☐ |
 | `results/figures/`, `results/*.json`, `results/errors.csv` | Izlazi | ☐ |
@@ -108,9 +108,9 @@ Svako objašnjava svoj dio; Feedback se poslije upisuje u `HANDOFF.md` §13.
 - ☐ `annotation_guidelines.md` potvrđen od Tarika i Mirze
 - ☑ `evaluate.py` + `test_metrics.py` (ručni primjeri)
 - ☑ `data_analysis.py` → preliminarna analiza 200 nacrta: 3 figure + tabele
-- ☐ K-3 ponovljen na kompletnom, pregledanom timskom skupu
+- ☑ K-3 ponovljen na kompletnom, pregledanom timskom skupu
 - ☑ `evaluate_all.py` — implementacija i testovi
-- ☐ K-4 pokrenut na stvarnom val skupu → `metrics_val.json` + tabela
+- ☑ K-4 pokrenut na stvarnom val skupu → `metrics_val.json` + tabela
 - ☑ Paper: Introduction — nacrt u `docs/introduction.md`
 - ☐ Introduction prenesen u zajednički `02 Paper` i citati usklađeni u Zotero/Paperpile
 - ☑ 100 vlastitih nacrta pitanja napisano i tehnički provjereno (50 BS / 50 EN; q0001–q0100)
@@ -125,12 +125,12 @@ Svako objašnjava svoj dio; Feedback se poslije upisuje u `HANDOFF.md` §13.
 - ☐ Znaš za 5 minuta objasniti: metrike → tabele → baseline rezultati
 
 ## 6. Poslije M3
-1. ☑ **B2 prompted LLM** (`llm_baseline.py`) lokalno provjeren na BS i EN s Ollamom i `qwen2.5:1.5b`. Fiksna temperatura 0 i seed 3004. ☐ Mjerenje na pregledanom val skupu.
-2. ☑ AUROC i **risk–coverage kriva** implementirani i testirani. ☐ Pokretanje na stvarnom val skupu.
+1. ☑ **B2 prompted LLM** (`llm_baseline.py`) lokalno provjeren na BS i EN s Ollamom i `qwen2.5:1.5b`. Fiksna temperatura 0 i seed 3004. ☑ Mjerenje na pregledanom val skupu.
+2. ☑ AUROC i **risk–coverage kriva** implementirani i testirani. ☑ Pokretanje na stvarnom val skupu.
 3. Finalna evaluacija na testu **tek kad je konfiguracija zaključana** (jedno pokretanje, s Mirzom).
 4. **Analiza grešaka: cilj 20, minimum 10** u `results/errors.csv` (`qid, system, gold, pred, kategorija, uzrok, objašnjenje`). Kategorije: retrieval promašio pasus / leksičko preklapanje zavarava / treba zaključivanje / greška u gold labeli / dijakritici ili sleng / prevod. Piši **uzrok, ne simptom**. ☑ Izvoz i testovi. ☐ Pregled stvarnih grešaka.
 5. ☑ Lokalni FastAPI demo + QR kodovi s BM25 i B2. ☐ Povezivanje treniranog klasifikatora.
-6. ☑ Lokalni Results nacrt za preliminarnu analizu i provjeru prototipa. ☐ Poređenje sistema nakon evaluacije.
+6. ☑ Lokalni Results nacrt za preliminarnu analizu i provjeru prototipa. ☑ Poređenje sistema na valu. ☐ Na testu.
 
 ## 7. Šta moraš znati na odbrani
 - Precision, recall, F1 za refuse, s ručnim računom.
@@ -152,6 +152,39 @@ Svako objašnjava svoj dio; Feedback se poslije upisuje u `HANDOFF.md` §13.
 ---
 
 ## Dnevnik sesija (handoff)
+
+### 2027-01-01 — Evaluacija svih šest sistema na novom valu i priprema testa
+
+- **Urađeno:**
+  - `scripts/evaluate_all.py` sada obuhvata i `m` i `m_zs`, traži svih šest sistema, računa uparene razlike s 95% CI i kvalitet odgovora. `--final-test` čita samo test fajlove i ne dira val izvještaj.
+  - `scripts/run_llm_baseline.py` čuva i tekst odgovora B2. Prompt, model i postavke su isti.
+  - Novi `scripts/plot_results.py` crta tri figure rezultata.
+  - Novi `scripts/final_test.py` pokreće B0, B1, B1b i B2 na testu jednom, tek kad sva tri člana odobre `results/config_lock.json`. Pragove kopira s vala i staje ako se neki zaključani fajl promijenio.
+  - Novi `demo/classifier.py` stavlja Mirzin model ispred Qwena u demu. Čeka model.
+  - `scripts/data_analysis.py` ponovljen na svih 300 pitanja. Nacrti Introduction i Results usklađeni sa stvarnim stanjem.
+- **Stvarni rezultati (val, 50 pitanja, 2 izloška):**
+
+| Sistem | Refuse-F1 [95% CI] | Pogrešno odbijena odgovoriva | Macro-F1 | AUROC |
+| --- | --- | ---: | ---: | ---: |
+| B0 | 0.000 | 0/24 | 0.324 | – |
+| B1 BM25 | 0.825 [0.720, 0.919] | 11/24 | 0.764 | 0.858 |
+| B1b e5 | 0.792 [0.652, 0.903] | 6/24 | 0.779 | 0.835 |
+| B2 Qwen2.5 1.5B | 0.742 [0.613, 0.849] | 13/24 | 0.660 | – |
+| M-zs | 0.792 [0.667, 0.906] | 6/24 | 0.779 | 0.830 |
+| M | 0.784 [0.640, 0.898] | 5/24 | 0.780 | 0.838 |
+
+  Val ne pokazuje da je M bolji od BM25: razlika u refuse-F1 je −0.041 [−0.183, 0.087]. M ima najmanje pogrešnih odbijanja među sistemima koji odbijaju. Sistem koji sve odbija imao bi 0.684.
+- **Prezentacija:** lokalni nacrt od 12 slajdova s bilješkama za izlaganje, nije još u `03 Presentation`. Brojevi se čitaju iz izvještaja evaluacije, a tumačenje poslije testa piše Kerim.
+- **Kappa, promjena postupka:** profesorica je odobrila označavanje uz AI ako Kerim lično pregleda i odobri svaki prijedlog. Postupak je opisan u `docs/annotation_guidelines.md` (poglavlje 8). Oznake idu u `kerim_ai_assisted.csv` zajedno s prijedlogom i eventualnom ranijom oznakom. Kerim je odobrio 50 prijedloga i ispravio jedan. Oznake se ne commitaju dok Tarik ne završi svoje, da ih ne vidi. Od pet oznaka datih prije prijedloga tri su poslije promijenjene. Kappa se ne računa dok se cijeli tim ne složi. To nije nezavisno ljudsko slaganje i tako se mora navesti u radu.
+- **Test pitanja u uzorku:** 12 od 51 pitanja je iz test splita, pa ih AI alat i anotatori vide pri označavanju. Gold oznake uzorka nisu čitane za prijedloge, ali je isti AI alat ranije radio s oznakama val pitanja u analizi grešaka, a 10 pitanja iz uzorka je iz vala. Za njih prijedlog nije slijep. Promptovi, pragovi, modeli i odluke sistema poslije toga nisu mijenjani. Zapisano u `docs/final_test_protocol.md`, koji tim čita prije odobrenja.
+- **Provjera:** B2 ponovljen dvaput, svih 50 odluka i odgovora isto. `final_test.py --rehearse` na valu daje iste odluke kao zvanični fajlovi za sva četiri sistema. Testovi prolaze. Test skup nije pokrenut.
+- **Sljedeće:** (1) Tim potvrdi postupak za kappu, pa `scripts/compute_kappa.py`. (2) Kerim pregleda nacrt analize 24 val greške i potvrđene redove prenese u `results/errors.csv`. (3) Tim zaključa konfiguraciju, zatim jedno pokretanje na testu.
+- **Blokade / čekam na:** Kappa treba biti gotova prije zaključavanja, da se gold labele poslije ne mijenjaju. Mirza: model za demo i pokretanje `m` i `m_zs` na testu. Svi: odobrenje locka. Svi: saglasnost s novim postupkom za kappu i dopunom smjernica. Tarik: njegove oznake, po mogućnosti bez AI.
+- **Za dogovor tima:**
+  - Kerim jedno pitanje iz uzorka za kappu označava drugačije nego dataset. Detalji se dijele tek kad Tarik završi svoje oznake. Ako se gold oznaka promijeni, val rezultati i pragovi se računaju ponovo prije zaključavanja.
+  - Dvije nove kategorije grešaka u `analyze_errors.py` („drugačiji izraz nego u tekstu“ i „malo informativnih riječi u pitanju“), jer postojećih šest ne opisuje te val greške.
+  - B2 prompt je 22.11. isproban na `ibu_feh` i `ibu_podcast_media`, koji su sada u testu. Prompt ostaje isti, a ograničenje je navedeno u nacrtu Results.
+  - U demu Qwen može odbiti i pitanje koje M odobri, pa demo nije isto što i mjereni sistem M.
 
 ### 2026-12-13 — K1: B2 prompted LLM baseline
 

@@ -7,6 +7,10 @@ import random
 import pytest
 
 from talking_exhibits.evaluate import (
+    answer_quality,
+    bootstrap_difference_ci,
+    exact_match,
+    token_f1,
     acceptance_score_metrics,
     bootstrap_ci,
     confusion,
@@ -362,3 +366,71 @@ def test_bootstrap_does_not_change_global_rng():
     )
 
     assert random.getstate() == before
+
+
+# ---------------------------------------------- paired comparison of two systems
+
+
+def test_difference_ci_is_zero_for_identical_predictions():
+    gold = ["answerable", "out_of_scope", "unanswerable_plausible", "answerable"]
+    pred = ["answer", "refuse", "answer", "refuse"]
+    f1 = lambda g, p: refuse_metrics(g, p)["f1"]  # noqa: E731
+
+    assert bootstrap_difference_ci(f1, gold, pred, pred, n=50) == (0.0, 0.0)
+
+
+def test_difference_ci_uses_the_same_questions_for_both_systems():
+    # A is right and B is wrong on every question, so every draw differs by exactly 1.
+    gold = ["answerable", "out_of_scope"] * 5
+    right = ["answer", "refuse"] * 5
+    wrong = ["refuse", "answer"] * 5
+    accuracy = lambda g, p: sum((a != "answerable") == (b == "refuse") for a, b in zip(g, p)) / len(g)  # noqa: E731
+
+    assert bootstrap_difference_ci(accuracy, gold, right, wrong, n=50) == (1.0, 1.0)
+    assert bootstrap_difference_ci(accuracy, gold, wrong, right, n=50) == (-1.0, -1.0)
+
+
+def test_difference_ci_rejects_unaligned_predictions():
+    with pytest.raises(ValueError, match="equal lengths"):
+        bootstrap_difference_ci(lambda g, p: 0.0, ["answerable"], ["answer"], ["answer", "refuse"])
+
+
+# ------------------------------------------------- quality of the returned answers
+
+
+def test_exact_match_ignores_case_and_punctuation_but_keeps_diacritics():
+    assert exact_match("U 20.02.1970. godine", "u 20.02.1970 godine")
+    assert not exact_match("kuća", "kuca")
+
+
+def test_manual_token_f1():
+    # 2 shared tokens; precision 2/4, recall 2/3 -> F1 = 4/7.
+    assert token_f1("in the main building", "the main hall") == pytest.approx(4 / 7)
+    assert token_f1("eight", "eight") == 1.0
+    assert token_f1("", "eight") == 0.0
+
+
+def test_token_f1_counts_repeated_tokens_once_per_occurrence():
+    # "a" is shared once: precision 1/3, recall 1/1 -> F1 = 1/2.
+    assert token_f1("a a a", "a") == pytest.approx(0.5)
+
+
+def test_answer_quality_scores_refused_answerable_questions_as_zero():
+    labels = ["answerable", "answerable", "answerable", "out_of_scope"]
+    gold_answers = ["eight", "the main hall", "2008", ""]
+    answers = ["Eight.", "in the main building", "", "something"]
+
+    quality = answer_quality(labels, gold_answers, answers)
+
+    assert quality["n_answerable"] == 3
+    assert quality["n_answered"] == 2
+    assert quality["exact_match"] == pytest.approx(1 / 3)
+    assert quality["token_f1"] == pytest.approx((1 + 4 / 7) / 3)
+    assert quality["exact_match_answered"] == pytest.approx(1 / 2)
+    assert quality["token_f1_answered"] == pytest.approx((1 + 4 / 7) / 2)
+
+
+def test_answer_quality_without_any_answer_has_no_answered_average():
+    quality = answer_quality(["answerable"], ["eight"], [""])
+    assert quality["token_f1"] == 0.0
+    assert quality["token_f1_answered"] is None
