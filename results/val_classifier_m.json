@@ -1,6 +1,7 @@
 {
   "system": "m",
   "model": "models/answerability-m",
+  "model_sha256": "ba9f4f76691958ec5a1467dbb90ba82d263822e609846fd8900447c0a8913b34",
   "split": "val",
   "k": 3,
   "threshold": 0.744289219379425,

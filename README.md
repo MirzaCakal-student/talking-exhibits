@@ -20,31 +20,34 @@ The system must answer **only from that exhibit's text** and **refuse** when the
 
 **Research question:** How reliably can the system detect questions the exhibit text cannot answer and refuse instead of guessing?
 
-## Planned pipeline
+## Pipeline
 
 ```mermaid
 flowchart LR
     Q[Visitor question<br/>QR page per exhibit] --> R[Retrieval<br/>BM25 / multilingual-e5]
     T[(Exhibit texts)] --> C[Chunking] --> R
-    R --> A{Answerability<br/>classifier}
-    A -- answerable --> G[Answer from passage]
-    A -- unanswerable --> X[Refuse]
+    R -- top 3 passages --> A{Answerability<br/>classifier M}
+    A -- below threshold --> X[Refuse]
+    A -- best passage --> G[Short answer<br/>Qwen2.5 1.5B]
+    G --> V{Support check}
+    V -- supported --> S[Answer with its source]
+    V -- not supported --> P[Show the passage]
 
     classDef own fill:#d4f7d4,stroke:#2e7d32;
     classDef ext fill:#e3e3ff,stroke:#3949ab;
-    class C,R,A,X own;
+    class C,R,A,X,V,S,P own;
     class G ext;
 ```
 
-Green = built by the team, blue = external model. Details:
+Green = built by the team, blue = external model. The evaluation measures the decision to answer or
+refuse. The last two steps (short answer and support check) exist only in the web demo. Details:
 
 | Component | Own / external |
 | --- | --- |
 | Chunking, BM25 baseline, retrieval pipeline | Own |
 | Answerability classifier (fine-tuned XLM-RoBERTa-base) | Own (fine-tuning), external base weights |
 | multilingual-e5 embeddings (`intfloat/multilingual-e5-base`, MIT license) | External model, own retrieval code |
-| LLM baseline and answer wording (open model via Ollama) | External |
-| Whisper speech-to-text (optional) | External |
+| LLM baseline and answer wording (`qwen2.5:1.5b` via Ollama) | External model, own prompts and checks |
 | Question set, test set, evaluation | Own |
 
 ## Repository structure
@@ -97,12 +100,21 @@ With the local Ollama service running, start the existing FastAPI app from the r
 # First-time model setup (in a separate terminal, with Ollama running):
 ollama pull qwen2.5:1.5b
 
+# The full system, with our classifier M (needs models/answerability-m, see "M" below):
+TALKING_EXHIBITS_CLASSIFIER=models/answerability-m uv run uvicorn talking_exhibits.demo.classifier:create_classifier_app --factory --app-dir src --host 127.0.0.1 --port 8000
+```
+
+In PowerShell, set the variable first: `$env:TALKING_EXHIBITS_CLASSIFIER = "models/answerability-m"`.
+Without the trained model, the same pages run with the language model alone:
+
+```bash
 uv run uvicorn talking_exhibits.demo.app:create_app --factory --app-dir src --host 127.0.0.1 --port 8000
 ```
 
 Open <http://127.0.0.1:8000/>. The homepage, searchable directory, exhibit text, About page,
 QR downloads and posters use the exhibit collection in `data/exhibits/`. They also work with
-Ollama offline. Sending a question needs Ollama. The interface supports Bosnian and English,
+Ollama offline. With M, a question also works offline: the page then shows the passage that M chose
+instead of a written answer. Without M, sending a question needs Ollama. The interface supports Bosnian and English,
 and the exhibit language selects the retrieval corpus. Set `OLLAMA_MODEL` or `OLLAMA_BASE_URL`
 only if your local demo setup differs from the defaults.
 
@@ -248,7 +260,8 @@ Output files, for `<system>` = `m` or `m_zs`:
 - `results/val_classifier_<system>.json` (threshold and metrics)
 
 The script stops if it finds test questions, unless it is started with `--final-test` and a fixed
-`--threshold`. That run is done once, after the configuration is locked.
+`--threshold`. That run happens once: the script first checks the approvals, the threshold, the
+settings and the hashes of the locked files and of the model, and it never overwrites test results.
 
 **Quick check without a GPU** (about a minute; tests that the training code runs, the numbers mean nothing):
 
@@ -284,5 +297,5 @@ different classifier weights, even with the same seed.
 
 - [x] M1: team and topic
 - [x] M2: proposal and repository
-- [ ] M3: data, baseline, first results
+- [x] M3: data, baseline, first results
 - [ ] Final submission

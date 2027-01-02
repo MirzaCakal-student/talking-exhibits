@@ -20,9 +20,9 @@
 <a class="skip" href="#main">{{ words.skip }}</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/?lang={{ lang }}">Talking Exhibits</a>
+    <a class="brand" href="/?lang={{ lang }}"><svg viewBox="5 6 22 20" width="28" height="26" aria-hidden="true"><path fill="currentColor" d="M7 8h18v3H7zM7 21h11v3H7z"/><path class="brand-mark" d="M7 14h18v4H7z"/></svg>Talking Exhibits</a>
     <nav class="site-nav" aria-label="{{ words.navigation }}">
-      {% for path, key, label in [('/', 'home', words.home), ('/exhibits', 'directory', words.exhibits), ('/qr', 'qr', words.qr_centre), ('/about', 'about', words.about)] %}
+      {% for path, key, label in [('/', 'home', words.home), ('/exhibits', 'directory', words.exhibits), ('/qr', 'qr', words.qr_centre)] %}
         <a href="{{ path }}?lang={{ lang }}"{% if screen == key %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
@@ -37,29 +37,33 @@
 {% if screen == 'home' %}
   <section class="hero">
     <div class="shell hero-grid">
-      <div class="hero-copy">
-        <h1>{% for line in words.hero.rsplit(' ', 1) %}<span class="line"><span>{{ line }}</span></span> {% endfor %}</h1>
-        <p class="lede">{{ words.intro }}</p>
-        <a class="button light" href="/exhibits?lang={{ lang }}">{{ words.explore }}</a>
-      </div>
+      <h1>{{ words.hero }}</h1>
       {% if examples %}
-      <div class="examples">
-        <fieldset>
-          <legend>{{ words.examples }}</legend>
-          {% for example in examples %}
-          <label><input type="radio" name="example" value="{{ loop.index }}"{% if loop.first %} checked{% endif %}><span>{{ example.question }}</span></label>
-          {% endfor %}
-        </fieldset>
+      <div class="examples" id="examples">
         <div class="excerpts">
           {% for example in examples %}
           <figure class="excerpt">
+            <p class="asked"><a data-ask="{{ example.question }}" href="{{ exhibit_path(example.exhibit) }}" title="{{ words.ask_this }}">{{ example.question }}</a></p>
             <blockquote>{{ example.before }}<mark class="answer-mark">{{ example.answer }}</mark>{{ example.after }}</blockquote>
             <figcaption>{{ words.example }} <a href="{{ exhibit_path(example.exhibit) }}">{{ example.exhibit.title }}</a></figcaption>
           </figure>
           {% endfor %}
         </div>
+        <div class="example-controls">
+          <fieldset>
+            <legend>{{ words.examples }}</legend>
+            {% for example in examples %}
+            <label><input type="radio" name="example" value="{{ loop.index }}"{% if loop.first %} checked{% endif %}><span>{{ example.topic }}</span><i aria-hidden="true"></i></label>
+            {% endfor %}
+          </fieldset>
+          <button id="rotate" type="button" hidden data-pause="{{ words.pause }}" data-play="{{ words.play }}"></button>
+        </div>
       </div>
       {% endif %}
+      <div class="hero-copy">
+        <p class="lede">{{ words.intro }}</p>
+        <a class="button light" href="/exhibits?lang={{ lang }}">{{ words.explore }}</a>
+      </div>
     </div>
   </section>
   <section class="shell section" aria-labelledby="topics-heading">
@@ -98,7 +102,7 @@
     </div>
     <p id="no-results" class="empty"{% if exhibits %} hidden{% endif %}>{{ words.no_results }}</p>
     {% for name, group in topics %}
-    <section class="topic" data-topic>
+    <section class="topic" data-topic id="topic-{{ loop.index }}">
       <h2>{{ name }}</h2>
       <ul>
         {% for item in group %}
@@ -131,16 +135,23 @@
             data-loading="{{ words.loading }}" data-error="{{ words.error }}" data-empty="{{ words.empty }}"
             data-answer-title="{{ words.answer }}" data-refuse-title="{{ words.refusal_title }}"
             data-error-title="{{ words.error_title }}" data-refuse-hint="{{ words.refusal_hint }}"
-            data-answer-hint="{{ words.marked }}">
+            data-answer-hint="{{ words.marked }}"
+            data-passage-title="{{ words.passage_title }}" data-passage-hint="{{ words.passage_hint }}"
+            data-elsewhere="{{ url_for('elsewhere', exhibit_id=exhibit.id, lang=lang).path }}">
+        <div class="ask-main">
         <textarea id="question" name="question" rows="2" required maxlength="{{ max_question_length }}" placeholder="{{ words.placeholder }}" aria-describedby="grounding"></textarea>
         <button class="button" type="submit">{{ words.submit }}</button>
         <p id="grounding" class="note">{{ words.grounding }}</p>
         <div aria-live="polite" aria-atomic="true">
           <div id="feedback" class="feedback" hidden>
-            <h3 id="answer-label"></h3><p id="message"></p><p id="hint" class="note"></p>
+            <h3 id="answer-label"></h3><p id="message"></p>
+            <figure id="source" hidden><figcaption>{{ words.source_label }}</figcaption><blockquote></blockquote></figure>
+            <p id="hint" class="note"></p>
+            <div id="elsewhere" hidden data-found="{{ words.elsewhere }}" data-searching="{{ words.searching }}"><p></p><ul></ul></div>
             <button id="show-answer" class="button secondary" type="button" hidden>{{ words.show }}</button>
             <button id="retry" class="button secondary" type="button" hidden>{{ words.retry }}</button>
           </div>
+        </div>
         </div>
         {% if suggestions %}
         <div class="suggestions"><p>{{ words.suggested }}</p>
@@ -150,12 +161,12 @@
       </form>
       <noscript><p>{{ words.js }}</p></noscript>
     </section>
-    <article class="exhibit-text" aria-labelledby="text-heading">
-      <h2 id="text-heading">{{ words.text }}</h2>
+    <details class="exhibit-text" id="text-panel">
+      <summary><h2>{{ words.text }}</h2></summary>
       <div id="exhibit-text">{% for paragraph in exhibit.text.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}</div>
       <h3>{{ words.sources }}</h3>
       <ul class="sources">{% for source in exhibit.sources if source is string and source.startswith(('http://', 'https://')) %}<li><a href="{{ source }}">{{ source.split('://')[1]|replace('www.', '') }}</a></li>{% endfor %}</ul>
-    </article>
+    </details>
   </div>
   <section class="qr-band" aria-labelledby="qr-heading">
     <div class="shell">
@@ -177,18 +188,23 @@
       {% if exhibits %}<a class="button" href="/qr/download.zip">{{ words.zip }}</a>{% endif %}
       {% if bilingual %}<a class="button secondary" href="/qr/posters?lang={{ lang }}">{{ words.all_posters }}</a>{% endif %}
     </div>
-    <ul class="qr-list">
-    {% for name, group in topics %}{% for item in group %}
-      <li>
-        <span class="qr-code"><img src="{{ qr_path(item) }}" width="148" height="148" alt="" loading="lazy"></span>
-        <div>
-          <h2><a href="{{ exhibit_path(item) }}">{{ item.title }}</a></h2>
-          <a class="text-link" href="{{ qr_path(item) }}" download="{{ item.id }}-{{ lang }}.svg" aria-label="{{ words.qr_download }}: {{ item.title }}">{{ words.qr_download }}</a>
-          {% if item.id in bilingual %}<a class="text-link" href="/qr/posters/{{ item.id }}?lang={{ lang }}" aria-label="{{ words.poster }}: {{ item.title }}">{{ words.poster }}</a>{% endif %}
-        </div>
-      </li>
-    {% endfor %}{% endfor %}
-    </ul>
+    {% for name, group in topics %}
+    <section class="qr-topic" aria-labelledby="qr-topic-{{ loop.index }}">
+      <h2 id="qr-topic-{{ loop.index }}">{{ name }}</h2>
+      <ul>
+        {% for item in group %}
+        <li>
+          <img src="{{ qr_path(item) }}" width="176" height="176" alt="" loading="lazy">
+          <div>
+            <h3><a href="{{ exhibit_path(item) }}">{{ item.title }}</a></h3>
+            <a class="text-link" href="{{ qr_path(item) }}" download="{{ item.id }}-{{ lang }}.svg" aria-label="{{ words.qr_download }}: {{ item.title }}">{{ words.qr_download }}</a>
+            {% if item.id in bilingual %}<a class="text-link" href="/qr/posters/{{ item.id }}?lang={{ lang }}" aria-label="{{ words.poster }}: {{ item.title }}">{{ words.poster }}</a>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
   </section>
 {% elif screen == 'poster' %}
   <div class="shell print-controls">
@@ -211,10 +227,12 @@
   </div>
 {% elif screen == 'about' %}
   {{ banner(words.about, words.about_intro) }}
-  <div class="shell section about-grid">
-    <section><h2>{{ words.how }}</h2><p>{{ words.method }}</p></section>
-    <section><h2>{{ words.team }}</h2>
-      <dl>{% for name in team %}<div><dt>{{ name }}</dt><dd>{{ words.roles[loop.index0] }}</dd></div>{% endfor %}</dl>
+  <div class="shell section about">
+    <section aria-labelledby="how"><h2 id="how">{{ words.how }}</h2>
+      <ol class="steps">{% for name, text in words.steps %}<li><h3>{{ name }}</h3><p>{{ text }}</p></li>{% endfor %}</ol>
+    </section>
+    <section aria-labelledby="team"><h2 id="team">{{ words.team }}</h2>
+      <dl class="team">{% for name in team %}<div><dt>{{ name }}</dt><dd>{{ words.roles[loop.index0] }}</dd></div>{% endfor %}</dl>
     </section>
   </div>
 {% else %}
@@ -222,7 +240,22 @@
 {% endif %}
 </main>
 <footer class="site-footer">
-  <div class="shell"><p class="wordmark">Talking Exhibits</p><p>{{ words.role_footer }}</p><a href="https://www.ibu.edu.ba/">International Burch University</a></div>
+  <div class="shell">
+    <div class="footer-about">
+      <p class="footer-name">Talking Exhibits</p>
+      <p>{{ words.about_intro }}</p>
+      <a href="/about?lang={{ lang }}">{{ words.about }}</a>
+    </div>
+    <nav aria-label="{{ words.exhibits }}">
+      <p>{{ words.exhibits }}</p>
+      <ul>{% for name, _ in topics %}<li><a href="/exhibits?lang={{ lang }}#topic-{{ loop.index }}">{{ name }}</a></li>{% endfor %}</ul>
+    </nav>
+    <div>
+      <p>{{ words.team }}</p>
+      <ul>{% for name in team %}<li>{{ name }}</li>{% endfor %}</ul>
+    </div>
+    <p class="footer-course">{{ words.role_footer }}<a href="https://www.ibu.edu.ba/">International Burch University</a></p>
+  </div>
 </footer>
 </body>
 </html>

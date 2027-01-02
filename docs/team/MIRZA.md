@@ -159,6 +159,17 @@ Piši svojim riječima: šta rad radi, šta nalazi, kako se odnosi na nas. Claud
 
 Najnoviji unos na vrhu. Piše Claude na kraju sesije (`TEAM_PLAN.md` §1.5).
 
+### 2027-01-02 — zaštita finalnog testa, popravka i redizajn dema
+- **Urađeno:** `scripts/run_classifier.py` prije finalnog testa provjerava odobrenja, prag, postavke, hash zaključanih fajlova i modela, i ne prepisuje postojeće rezultate (19 testova). U `val_classifier_m.json` i `val_classifier_m_zs.json` dodan je `model_sha256`.
+- **Demo:** kad M odobri pasus, Qwen napiše kratku rečenicu, a ispod stoji izvor. Ako rečenica ima broj ili dužu riječ koje nema u pasusu, ili Ollama ne radi, prikaže se pasus. Kad izložak odbije pitanje, demo provjeri ostale izloške i ponudi do dva linka.
+- **Redizajn:** četiri pitanja se smjenjuju na početnoj (po jedno iz svakog odjela), novi meni i footer, QR kodovi po grupama, pitanje prvo a tekst izloška sakriven, „O projektu" u footeru.
+- **Stvarni rezultati:** 333 testa prolazi. Uživo s M i Qwenom: svih 8 pitanja s početne dobije odgovor. To je provjera dema, nije mjera sistema M. Test set nije pokrenut.
+- **Poznata ograničenja:** M zavisi od formulacije („akademska godina" 0,79, „fakultetska godina" 0,08). Qwen griješi u gramatici i jednom je praksu pripisao pogrešnom odsjeku. Provjera riječi to ne hvata, zato je izvor uvijek vidljiv.
+- **Nije provjereno:** pravi telefon, skeniranje QR kodova, štampanje. Bez Ollame je provjereno: pasus se prikaže, pitanje bez odgovora se odbije.
+- **Sljedeće:** Tarik: oznake za 51 pitanje. Zatim kappa, Kerimov `--prepare` tek kad je ovaj PR spojen, odobrenja, test (B sistemi Kerim, M i M-zs Mirza). Mirza: dijagram za Methodology, video.
+- **Blokade:** kappa čeka Tarikove oznake.
+- **Cilj:** test i Results završeni do predaje 03.01.
+
 ### 2026-12-31 — Methodology u 02 Paper i README za klasifikator
 - **Urađeno:** sekcija Methodology (3.1–3.9) upisana direktno u `02 Paper` na Driveu umjesto rezervisanog reda. AI nacrt po kodu u repou; Mirza ga tek treba pročitati i preraditi. PR #23 (val rezultati za M i M-zs) je mergan u `main`.
 - **Provjereno prema kodu i podacima:** 24 teksta → 105 pasusa; 150 naših parova (69 answerable, 81 refuse; 77 BS, 73 EN); postavke treninga, BM25 i B2.
