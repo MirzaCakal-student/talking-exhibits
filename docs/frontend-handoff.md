@@ -20,15 +20,20 @@ logo, photograph or other asset is used.
 The central idea is that the exhibit text is part of the interface. The system returns verbatim
 spans, so the page marks each answer, and the passage it came from, inside the exhibit text.
 
-- **Home:** three questions with real exhibit passages, where a marker finds the answer. The local
-  model returned exactly these answers. Below, 12 compact cards in four topic columns.
+- **Home:** four questions, one from each topic, take turns every seven seconds. Each is typed out
+  large and its answer is marked in the exhibit sentence. The line under a topic shows the time left;
+  pointing at or focusing the examples pauses it, and there is a pause button. Clicking a question
+  asks it in its exhibit. None comes from a test exhibit, and the demo answered all eight on
+  2 January 2027. On a phone the cards below become short rows. On wider screens there are 12 compact cards in four topic columns.
   The title leads, one detail quoted from the exhibit text (`DETAILS` in `content.py`) supports it,
   and a visible "Open exhibit" row shows that the whole card is a link.
 - **Exhibits:** search over titles and texts, with topic groups and the first sentence of each text.
-- **Exhibit page:** question panel (first on phones, sticky beside the text on desktop), full text,
+- **Exhibit page:** question panel first, with the question starters beside it on desktop; folded full text,
   sources, QR code. Loading, answer, refusal and error look and read differently. Only technical
   errors offer a retry.
-- **QR centre and posters:** SVG and ZIP downloads, and one bilingual A4 page per exhibit.
+- **Header and footer:** the header stays in view (on a phone only its navigation row). About is
+  linked from the footer and explains the three steps of the system.
+- **QR centre and posters:** codes grouped by topic; SVG and ZIP downloads, and one bilingual A4 page per exhibit.
 
 Motion follows one idea: a gold marker sweeps across what matters (answers, buttons, cards, chosen
 questions).
@@ -54,6 +59,23 @@ preprocessing and a validation-calibrated acceptance threshold. Register an adap
 `create_app(select_passage=...)`. The adapter receives the question and scoped retrieved
 passages. Return one exact input passage when approved, `None` for deliberate refusal, and
 raise on technical failures.
+
+Added on 2 January 2027: when the adapter approves a passage but the language model refuses,
+does not quote the passage exactly or is offline, the endpoint returns
+`{"status": "passage", "message": <approved passage>}` and the page shows that passage with a
+note that no exact answer was picked out. Without an adapter nothing changes. `passage` is a
+demo status only; the evaluated systems and their answer/refuse decisions are not affected.
+
+The classifier demo also passes `phrase=write_answer` (`demo/phrasing.py`). Qwen then writes one
+short sentence from the approved passage instead of an exact quote, and the response adds
+`source`, the sentence of the exhibit text that matches the answer best. A lexical check drops
+sentences with numbers or longer words that are not in the passage; the page then shows the
+passage. The check does not catch a wrong combination of words that are all in the passage, so
+the source is always shown. These sentences are not evaluated. The exhibit page now puts the
+question first and keeps the full text collapsed.
+
+After a refusal the page calls `POST /exhibits/{id}/{lang}/elsewhere`, which scores the retrieved
+passages of the other exhibits with the same classifier and threshold, and links to at most two.
 
 ## QA on 30 December 2026
 

@@ -20,14 +20,30 @@ window.addEventListener("pageshow", (event) => {
     for (const figure of document.querySelectorAll("[data-card] .figure")) figure.style.viewTransitionName = "";
 });
 
-// The light behind the homepage headline follows the pointer.
-const hero = document.querySelector(".hero");
-if (hero && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-    hero.addEventListener("pointermove", (event) => {
-        const box = hero.getBoundingClientRect();
-        hero.style.setProperty("--light-x", `${event.clientX - box.left}px`);
-        hero.style.setProperty("--light-y", `${event.clientY - box.top}px`);
-    });
+// Homepage examples. The line under the active topic is the clock: when it is full, the next
+// topic is checked. CSS pauses the line while the visitor points at or focuses the examples.
+const examples = document.querySelector("#examples");
+if (examples) {
+    const choices = Array.from(examples.querySelectorAll("input"));
+    const rotate = examples.querySelector("#rotate");
+    const play = (on) => {
+        examples.classList.toggle("playing", on);
+        rotate.textContent = on ? rotate.dataset.pause : rotate.dataset.play;
+    };
+    if (choices.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        rotate.hidden = false;
+        play(true);
+        rotate.addEventListener("click", () => play(!examples.classList.contains("playing")));
+        examples.addEventListener("change", () => play(false));
+        examples.addEventListener("animationend", (event) => {
+            if (event.animationName !== "clock") return;
+            const at = choices.findIndex((choice) => choice.checked);
+            choices[(at + 1) % choices.length].checked = true;
+        });
+    }
+    for (const link of examples.querySelectorAll("[data-ask]")) {
+        link.addEventListener("click", () => sessionStorage.setItem("question", link.dataset.ask));
+    }
 }
 
 // Exhibit search
@@ -85,6 +101,12 @@ function findAnswer(answer, passage) {
     return {passage: [start, start + passage.length], answer: [start + at, start + at + answer.length]};
 }
 
+// A whole passage without an exact answer: the empty answer range leaves no <mark>.
+function findPassage(passage) {
+    const start = passage ? fullText.indexOf(passage) : -1;
+    return start === -1 ? null : {passage: [start, start + passage.length], answer: [start, start]};
+}
+
 function markText(found) {
     let offset = 0;
     for (const {node, text} of paragraphs) {
@@ -121,20 +143,61 @@ if (form) {
     const label = document.querySelector("#answer-label");
     const message = document.querySelector("#message");
     const hint = document.querySelector("#hint");
+    const source = document.querySelector("#source");
+    const elsewhere = document.querySelector("#elsewhere");
+    let asked = 0;
     const showButton = document.querySelector("#show-answer");
     const retryButton = document.querySelector("#retry");
 
-    function showMessage(status, text, passage, canRetry = false) {
-        const found = status === "answer" ? findAnswer(text, passage) : null;
+    function showMessage(status, text, passage, canRetry = false, quote = "") {
+        const found = status === "answer" ? findAnswer(quote || text, passage)
+            : status === "passage" ? findPassage(passage) : null;
         markText(found);
         feedback.hidden = false;
         feedback.dataset.state = status;
         label.textContent = form.dataset[status + "Title"] || "";
         message.textContent = text;
-        hint.textContent = status === "refuse" ? form.dataset.refuseHint : found ? form.dataset.answerHint : "";
+        elsewhere.hidden = true;
+        source.hidden = !quote;
+        source.querySelector("blockquote").textContent = quote;
+        hint.textContent = status === "refuse" ? form.dataset.refuseHint
+            : status === "passage" ? form.dataset.passageHint : found && !quote ? form.dataset.answerHint : "";
         showButton.hidden = !found;
         retryButton.hidden = !canRetry;
         feedback.scrollIntoView({block: "nearest"});
+    }
+
+    // After a refusal, link to other exhibits. The link asks the same question there.
+    async function searchElsewhere(text, number) {
+        const title = elsewhere.querySelector("p");
+        title.textContent = elsewhere.dataset.searching;
+        elsewhere.querySelector("ul").replaceChildren();
+        elsewhere.hidden = false;
+        let found = false;
+        try {
+            const response = await fetch(form.dataset.elsewhere, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({question: text}),
+            });
+            const {exhibits} = await response.json();
+            if (!response.ok || !exhibits.length || number !== asked) return;
+            elsewhere.querySelector("ul").replaceChildren(...exhibits.map(({title, url}) => {
+                const item = document.createElement("li");
+                const link = document.createElement("a");
+                link.href = url;
+                link.textContent = title;
+                link.addEventListener("click", () => sessionStorage.setItem("question", text));
+                item.append(link);
+                return item;
+            }));
+            title.textContent = elsewhere.dataset.found;
+            found = true;
+        } catch {
+            // The refusal is already shown, so a failed extra search needs no message.
+        } finally {
+            if (!found && number === asked) elsewhere.hidden = true;
+        }
     }
 
     function setBusy(busy) {
@@ -159,7 +222,8 @@ if (form) {
     });
     retryButton.addEventListener("click", () => form.requestSubmit());
     showButton.addEventListener("click", () => {
-        const mark = document.querySelector("#exhibit-text mark");
+        const mark = document.querySelector("#exhibit-text mark, #exhibit-text .passage-mark");
+        document.querySelector("#text-panel").open = true;
         const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
         mark.tabIndex = -1;
         mark.focus({preventScroll: true});
@@ -177,6 +241,7 @@ if (form) {
             return;
         }
 
+        const number = ++asked;
         setBusy(true);
         showMessage("loading", form.dataset.loading);
         try {
@@ -187,14 +252,22 @@ if (form) {
             });
             const result = await response.json();
             if (typeof result.message !== "string" ||
-                !(response.ok ? ["answer", "refuse"].includes(result.status) : result.status === "error")) {
+                !(response.ok ? ["answer", "passage", "refuse"].includes(result.status) : result.status === "error")) {
                 throw new Error("Unexpected response");
             }
-            showMessage(result.status, result.message, result.evidence, result.status === "error");
+            showMessage(result.status, result.message, result.evidence, result.status === "error", result.source);
+            if (result.status === "refuse") searchElsewhere(text, number);
         } catch {
             showMessage("error", form.dataset.error, null, true);
         } finally {
             setBusy(false);
         }
     });
+
+    const carried = sessionStorage.getItem("question");
+    if (carried) {
+        sessionStorage.removeItem("question");
+        question.value = carried;
+        form.requestSubmit();
+    }
 }

@@ -1,6 +1,7 @@
 {
   "system": "m_zs",
   "model": "models/answerability-m-zs",
+  "model_sha256": "0991578576816b09b19f9839679d33abc7f7c943cb7c053801b793af83fb30c5",
   "split": "val",
   "k": 3,
   "threshold": 0.5149333477020264,

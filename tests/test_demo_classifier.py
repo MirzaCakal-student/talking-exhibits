@@ -34,6 +34,13 @@ def test_every_passage_is_scored_with_the_same_question():
     assert seen == [(["Why?"] * 3, list(PASSAGES))]
 
 
+def test_finder_ranks_exhibits_by_their_best_passage_and_drops_the_rest():
+    find = classifier.exhibit_finder(scorer(0.2, 0.8, 0.95, 0.5, 0.85), threshold=0.8, limit=2)
+    assert find("When?", {"a": ["1", "2"], "b": ["3"], "c": ["4"], "d": ["5"]}) == ["b", "d"]
+    assert classifier.exhibit_finder(scorer(0.1), threshold=0.8)("When?", {"a": ["1"]}) == []
+    assert classifier.exhibit_finder(scorer(), threshold=0.8)("When?", {"a": []}) == []
+
+
 def test_threshold_comes_from_the_validation_report(tmp_path):
     path = tmp_path / "val_classifier_m.json"
     path.write_text(json.dumps({"split": "val", "k": 3, "threshold": 0.744}), encoding="utf-8")

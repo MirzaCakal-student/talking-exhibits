@@ -153,6 +153,44 @@ def test_classifier_gate_refuses_or_handles_invalid_selection_without_generation
     transport.assert_not_called()
 
 
+def approve_weight(question, passages):
+    return next(text for text in passages if "310 kilograms" in text)
+
+
+@pytest.mark.parametrize("reply", ["NOT_IN_TEXT", "about 310 kg", URLError("offline")])
+def test_approved_passage_is_shown_when_the_model_gives_no_quote(monkeypatch, reply):
+    def ask(path):
+        if isinstance(reply, str):
+            mock_ollama(monkeypatch, reply)
+        else:
+            monkeypatch.setattr(b2, "urlopen", Mock(side_effect=reply))
+        return client.post(path, json={"question": "How much does it weigh?"})
+
+    with TestClient(demo.create_app(EXHIBITS, select_passage=approve_weight)) as client:
+        plain = ask(f"{CAR}/en/ask")
+        full = ask(f"{CAR}/en/ask?evidence=true")
+
+    assert plain.status_code == full.status_code == 200
+    passage = plain.json()["message"]
+    assert "310 kilograms" in passage
+    assert plain.json() == {"status": "passage", "message": passage}
+    assert full.json() == {"status": "passage", "message": passage, "evidence": passage}
+
+
+def test_classifier_refusal_never_shows_a_passage(monkeypatch):
+    monkeypatch.setattr(b2, "urlopen", Mock(side_effect=URLError("offline")))
+    with TestClient(demo.create_app(EXHIBITS, select_passage=Mock(return_value=None))) as client:
+        response = client.post(f"{CAR}/en/ask?evidence=true", json={"question": "Who is the driver?"})
+    assert response.json() == {"status": "refuse", "message": demo.COPY["en"]["refused"]}
+
+
+@pytest.mark.parametrize("lang", ["bs", "en"])
+def test_passage_texts_reach_the_page(client, lang):
+    page = client.get(f"{CAR}/{lang}").text
+    assert demo.CONTENT[lang]["passage_title"] in page
+    assert demo.CONTENT[lang]["passage_hint"] in page
+
+
 def test_unknown_exhibit_displays_a_localized_page(client):
     response = client.get("/exhibits/unknown/en")
 
@@ -245,3 +283,11 @@ def test_every_passage_can_be_located_in_the_displayed_text():
     shown = {(row.id, row.lang): " ".join(row.text.split("\n\n")) for row in exhibits.itertuples()}
     for passage in demo.chunk_exhibits(exhibits).itertuples():
         assert passage.text in shown[passage.exhibit_id, passage.lang]
+
+
+def test_homepage_examples_cover_each_topic_once_without_test_exhibits():
+    topic_of = {key: number for number, (_, ids) in enumerate(demo.TOPICS) for key in ids}
+    held_out = {"ibu_feh", "ibu_podcast_media", "ibu_accreditation", "ibu_projects"}
+    for examples in demo.EXAMPLES.values():
+        assert [topic_of[exhibit_id] for exhibit_id, _, _ in examples] == list(range(len(demo.TOPICS)))
+        assert not held_out & {exhibit_id for exhibit_id, _, _ in examples}

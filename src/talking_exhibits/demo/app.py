@@ -3,6 +3,7 @@
 import io
 import logging
 import os
+from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -17,10 +18,12 @@ from pydantic import BaseModel, Field
 from qrcode.image.svg import SvgPathFillImage
 
 from talking_exhibits.demo.content import CONTENT, DETAILS, EXAMPLES, SUGGESTIONS, TEAM, TOPICS
+from talking_exhibits.demo.phrasing import source_sentence
 from talking_exhibits.data import load_exhibits
 from talking_exhibits.llm_baseline import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
+    NOT_IN_TEXT,
     OllamaError,
     PassageSelector,
     answer_with_retrieval,
@@ -32,6 +35,7 @@ from talking_exhibits.retrieval import bm25_search, build_bm25_index
 HERE = Path(__file__).resolve().parent
 EXHIBITS_DIR = HERE.parents[2] / "data" / "exhibits"
 MAX_QUESTION_LENGTH = 500
+ELSEWHERE_PASSAGES = 8
 LANGUAGES = {"bs": "Bosanski", "en": "English"}
 COPY = {
     "bs": {
@@ -43,10 +47,10 @@ COPY = {
         "submit": "Postavi pitanje",
         "loading": "Tražimo odgovor u tekstu izloška…",
         "empty": "Upišite pitanje prije slanja.",
-        "refused": "U tekstu izloška nema dovoljno informacija za odgovor.",
+        "refused": "Vodič nije našao siguran odgovor u ovom izlošku.",
         "unavailable": "Lokalni model trenutno nije dostupan. Pokušajte ponovo kasnije.",
         "error": "Došlo je do greške pri obradi pitanja. Pokušajte ponovo.",
-        "answer": "Odgovor iz teksta",
+        "answer": "Odgovor",
         "qr": "Otvori na telefonu",
         "qr_alt": "QR kod za ovaj izložak",
         "qr_download": "Preuzmi QR kod",
@@ -62,10 +66,10 @@ COPY = {
         "submit": "Ask a question",
         "loading": "Looking for an answer in the exhibit text…",
         "empty": "Enter a question before submitting.",
-        "refused": "The exhibit text does not contain enough information to answer.",
+        "refused": "The guide found no reliable answer in this exhibit.",
         "unavailable": "The local model is currently unavailable. Please try again later.",
         "error": "Something went wrong while processing your question. Please try again.",
-        "answer": "Answer from the text",
+        "answer": "Answer",
         "qr": "Open on your phone",
         "qr_alt": "QR code for this exhibit",
         "qr_download": "Download QR code",
@@ -90,16 +94,16 @@ def group_by_topic(rows, lang):
 
 
 def homepage_examples(entries, lang):
-    """Return each example answer with its neighbouring sentences, skipping missing exhibits."""
+    """Return each example answer inside its sentence, skipping missing exhibits."""
     examples = []
+    topic_of = {key: names[lang] for names, ids in TOPICS for key in ids}
     for exhibit_id, question, answer in EXAMPLES[lang]:
         exhibit = entries.get((exhibit_id, lang))
         for paragraph in exhibit.text.split("\n\n") if exhibit else ():
-            sentences = split_sentences(paragraph)
-            for i, sentence in enumerate(sentences):
+            for sentence in split_sentences(paragraph):
                 if answer in sentence:
-                    before, _, after = " ".join(sentences[max(0, i - 1):i + 2]).partition(answer)
-                    examples.append({"exhibit": exhibit, "question": question,
+                    before, _, after = sentence.partition(answer)
+                    examples.append({"exhibit": exhibit, "question": question, "topic": topic_of[exhibit_id],
                                      "before": before, "answer": answer, "after": after})
     return examples
 
@@ -109,8 +113,19 @@ def create_app(
     *,
     base_url: str | None = None,
     select_passage: PassageSelector | None = None,
+    phrase: Callable[..., str | None] | None = None,
+    find_exhibits: Callable[[str, dict[str, list[str]]], list[str]] | None = None,
 ) -> FastAPI:
-    """Load the exhibits once. An optional classifier adapter gates B2 generation."""
+    """Load the exhibits once. An optional classifier adapter gates B2 generation.
+
+    When the classifier approves a passage but the language model gives no usable
+    quote, the visitor sees the approved passage instead of a refusal.
+    With ``phrase`` the approved passage is answered in one short sentence, and the
+    response also names the sentence of the exhibit text that it comes from.
+    With ``find_exhibits`` a refused question is also tried on the other exhibits.
+    """
+    if phrase is not None and select_passage is None:
+        raise ValueError("phrase needs select_passage, because it does not judge answerability.")
     base_url = (base_url or os.getenv("TALKING_EXHIBITS_BASE_URL", "")).rstrip("/")
     if base_url:
         url = urlsplit(base_url)
@@ -244,23 +259,59 @@ def create_app(
             approved = select_passage(query, candidates)
             return approved
 
+        def phrase_approved():
+            hits = bm25_search(question, exhibit_id, lang, search_index, k=3)
+            candidates = tuple(hits["text"])
+            if not candidates or select(question, candidates) is None:
+                return NOT_IN_TEXT
+            if approved not in candidates:
+                raise ValueError("The selected passage must come from the exhibit retrieval results.")
+            return phrase(question, approved, lang, model=model, base_url=ollama_url) or NOT_IN_TEXT
+
         try:
-            answer = answer_with_retrieval(
+            answer = phrase_approved() if phrase is not None else answer_with_retrieval(
                 question, exhibit_id, lang, search,
                 model=model, base_url=ollama_url, select_passage=select if select_passage is not None else None,
             )
         except OllamaError as exc:
             logger.warning("Ollama inference failed: %s", exc)
-            return JSONResponse({"status": "error", "message": words["unavailable"]}, status_code=503)
+            if approved is None:
+                return JSONResponse({"status": "error", "message": words["unavailable"]}, status_code=503)
+            answer = NOT_IN_TEXT
         except Exception:
             logger.exception("Exhibit question processing failed")
             return JSONResponse({"status": "error", "message": words["error"]}, status_code=500)
 
         prediction = to_prediction(answer)
+        if prediction == "refuse" and approved is not None:
+            result = {"status": "passage", "message": approved}
+            return {**result, "evidence": approved} if evidence else result
         result = {"status": prediction, "message": answer if prediction == "answer" else words["refused"]}
-        if evidence and prediction == "answer":
+        if evidence and prediction == "answer" and phrase is not None:
+            result |= {"evidence": approved, "source": source_sentence(answer, question, approved)}
+        elif evidence and prediction == "answer":
             candidates = (approved,) if approved is not None else passages
             result["evidence"] = next((text for text in candidates if answer in text), None)
         return result
+
+    @app.post("/exhibits/{exhibit_id}/{lang}/elsewhere")
+    def elsewhere(exhibit_id: str, lang: str, body: Question):
+        """Other exhibits in the same language that may answer the question."""
+        question = body.question.strip()
+        if find_exhibits is None or not question or (exhibit_id, lang) not in entries:
+            return {"exhibits": []}
+        # The classifier is slow on a CPU, so it reads only the best BM25 passages of all exhibits.
+        hits = [
+            (hit.score, key, hit.text)
+            for key, code in entries if code == lang and key != exhibit_id
+            for hit in bm25_search(question, key, lang, search_index, k=3).itertuples()
+        ]
+        candidates = {}
+        for _, key, text in sorted(hits, reverse=True)[:ELSEWHERE_PASSAGES]:
+            candidates.setdefault(key, []).append(text)
+        return {"exhibits": [
+            {"title": entries[key, lang].title, "url": app.url_path_for("exhibit", exhibit_id=key, lang=lang)}
+            for key in find_exhibits(question, candidates)
+        ]}
 
     return app
